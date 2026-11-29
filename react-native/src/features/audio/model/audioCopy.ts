@@ -86,6 +86,28 @@ const copy = {
     nl: 'Er speelt niets. Open een soera en tik op Luisteren.',
     ar: 'لا يوجد تشغيل. افتح سورة واضغط استماع.',
   },
+  repeatOff: { en: 'Off', nl: 'Uit', ar: 'إيقاف' },
+  repeatSurahShort: { en: 'Surah', nl: 'Soera', ar: 'السورة' },
+  repeatVersesShort: { en: 'Verses', nl: 'Verzen', ar: 'آيات' },
+  repeatOn: { en: 'Repeat on', nl: 'Herhalen aan', ar: 'التكرار مفعّل' },
+  repeatSelectionActive: {
+    en: 'Repeating your selection',
+    nl: 'Je selectie wordt herhaald',
+    ar: 'يتم تكرار اختيارك',
+  },
+  otherVerses: {
+    en: 'Choose other verses',
+    nl: 'Andere verzen kiezen',
+    ar: 'اختيار آيات أخرى',
+  },
+  changeReciter: {
+    en: 'Change reciter or riwaya',
+    nl: 'Reciteur of riwaya wijzigen',
+    ar: 'تغيير القارئ أو الرواية',
+  },
+  chooseRiwaya: { en: 'Choose a riwaya', nl: 'Kies een riwaya', ar: 'اختر رواية' },
+  moreOptions: { en: 'More options', nl: 'Meer opties', ar: 'خيارات أخرى' },
+  fewerOptions: { en: 'Fewer options', nl: 'Minder opties', ar: 'خيارات أقل' },
 } as const;
 
 export function audioCopy(locale: Language, key: keyof typeof copy): string {

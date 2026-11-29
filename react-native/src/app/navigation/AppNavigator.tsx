@@ -208,7 +208,11 @@ export function AppNavigator() {
                   <Stack.Screen
                     name="Player"
                     component={PlayerScreen}
-                    options={{ title: audioCopy(locale, 'playerTitle') }}
+                    options={{
+                      title: audioCopy(locale, 'playerTitle'),
+                      presentation: 'modal',
+                      animation: 'slide_from_bottom',
+                    }}
                   />
                   <Stack.Screen
                     name="Stats"

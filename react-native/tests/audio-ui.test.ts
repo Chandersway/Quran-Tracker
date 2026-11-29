@@ -371,8 +371,16 @@ test('compact mini player opens the player page on tap and upward swipe; repeat,
   assert.equal(player.props.onMoveShouldSetPanResponder(null, { dx: 40, dy: -20 }), false);
   player.props.onPanResponderRelease(null, { dx: 0, dy: -25 });
   assert.equal(opens, 2);
-  assert.equal(app.find('RepeatSheet').props.visible, false);
-  app.find('IconButton', (node) => node.props.name === 'repeat').props.onPress();
+  assert.equal(
+    app.nodes.some((node) => node.type === 'RepeatSheet'),
+    false,
+    'the repeat sheet is only mounted once requested',
+  );
+  assert.ok(
+    app.nodes.some((node) => node.type === 'T' && node.children.includes('Hafs')),
+    'the riwaya of the playing reciter is visible',
+  );
+  app.find('Pressable', (node) => node.props.testID === 'audio-mini-repeat').props.onPress();
   await app.settle();
   assert.equal(app.find('RepeatSheet').props.visible, true);
   assert.equal(app.find('RepeatSheet').props.surah, 1);

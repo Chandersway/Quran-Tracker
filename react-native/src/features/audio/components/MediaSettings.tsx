@@ -176,17 +176,8 @@ export function MediaSettings({
         </>
       )}
       {!recitersOnly && <Section title={t('repeat.reciter')} />}
-      <Field
-        label={audioCopy(locale, 'search')}
-        value={query}
-        onChangeText={(value) => {
-          setQuery(value);
-          setLimit(30);
-        }}
-        autoCorrect={false}
-      />
-      <T muted size={13}>
-        {audioCopy(locale, 'riwaya')}
+      <T bold size={14}>
+        {audioCopy(locale, 'chooseRiwaya')}
       </T>
       <Segments
         value={category}
@@ -198,6 +189,15 @@ export function MediaSettings({
           { value: 'all', label: t('app.mediaAllFilter') },
           ...categories.map((value) => ({ value, label: value })),
         ]}
+      />
+      <Field
+        label={audioCopy(locale, 'search')}
+        value={query}
+        onChangeText={(value) => {
+          setQuery(value);
+          setLimit(30);
+        }}
+        autoCorrect={false}
       />
       {loading && (
         <ActivityIndicator accessibilityLabel={t('audio.state.loading')} color={p.primary} />
@@ -220,9 +220,23 @@ export function MediaSettings({
             <T translate={false} bold={selected?.reciterId === track.reciterId}>
               {track.reciterName}
             </T>
-            <T translate={false} muted size={13}>
-              {track.riwaya}
-            </T>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <View
+                style={{
+                  borderRadius: 6,
+                  paddingHorizontal: 6,
+                  paddingVertical: 1,
+                  backgroundColor: p.subtle,
+                }}
+              >
+                <T translate={false} bold size={11} color={p.primary}>
+                  {riwayaCategory(track.riwaya)}
+                </T>
+              </View>
+              <T translate={false} muted size={12} numberOfLines={1} style={{ flexShrink: 1 }}>
+                {track.riwaya}
+              </T>
+            </View>
           </View>
           {selected?.reciterId === track.reciterId && <Icon name="check" color={p.primary} />}
         </Pressable>
