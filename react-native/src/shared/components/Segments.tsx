@@ -12,6 +12,7 @@ export function Segments<K extends string>({
   onChange,
   translateLabels = true,
   layout = 'auto',
+  size = 'regular',
 }: {
   value: K;
   options: readonly { value: K; label: string }[];
@@ -19,7 +20,10 @@ export function Segments<K extends string>({
   translateLabels?: boolean;
   /** Short sets wrap for large text; long catalogs remain horizontally scrollable. */
   layout?: 'auto' | 'wrap' | 'scroll';
+  /** Compact chips for dense tool panels such as the audio player. */
+  size?: 'regular' | 'compact';
 }) {
+  const compact = size === 'compact';
   const p = usePalette();
   const { t, locale } = useI18n();
   const wraps = layout === 'wrap' || (layout === 'auto' && options.length <= 4);
@@ -62,7 +66,7 @@ export function Segments<K extends string>({
       style={[
         s.row,
         {
-          gap: 8,
+          gap: compact ? 6 : 8,
           flexWrap: wraps ? 'wrap' : 'nowrap',
           flexDirection: 'row',
           direction: layoutDirection(locale),
@@ -88,14 +92,20 @@ export function Segments<K extends string>({
           }}
           style={[
             s.segment,
+            compact && { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16 },
             {
-              minHeight: 48,
+              minHeight: compact ? 34 : 48,
               maxWidth: wraps ? '100%' : undefined,
               backgroundColor: value === o.value ? p.primary : p.subtle,
             },
           ]}
         >
-          <T translate={false} bold size={14} color={value === o.value ? p.onPrimary : p.muted}>
+          <T
+            translate={false}
+            bold
+            size={compact ? 13 : 14}
+            color={value === o.value ? p.onPrimary : p.muted}
+          >
             {translateLabels ? t(o.label) : o.label}
           </T>
         </Pressable>
@@ -103,13 +113,13 @@ export function Segments<K extends string>({
     </View>
   );
   return wraps ? (
-    <View style={{ paddingVertical: 8 }}>{choices}</View>
+    <View style={{ paddingVertical: compact ? 4 : 8 }}>{choices}</View>
   ) : (
     <ScrollView
       ref={scroll}
       horizontal
       showsHorizontalScrollIndicator
-      contentContainerStyle={{ paddingVertical: 8 }}
+      contentContainerStyle={{ paddingVertical: compact ? 4 : 8 }}
       // Explicit physical coordinates prevent browser/native RTL scroll-offset differences.
       style={{ flexGrow: 0, direction: 'ltr' }}
       onLayout={(event) => {

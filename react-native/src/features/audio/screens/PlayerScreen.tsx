@@ -15,7 +15,7 @@ export function PlayerScreen() {
     if (nav.canGoBack()) nav.goBack();
   };
   return (
-    <Screen>
+    <Screen style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 24 }}>
       {audio.track ? (
         <AudioPlayerPanel onStopped={close} />
       ) : (

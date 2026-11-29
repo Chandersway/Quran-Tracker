@@ -88,7 +88,7 @@ export function MiniPlayer({ onOpen }: { onOpen: () => void }) {
           accessibilityRole="button"
           accessibilityLabel={`${title}, ${audio.track.reciterName}, ${riwaya}. ${audioCopy(locale, 'openPlayer')}`}
           onPress={onOpen}
-          style={{ flex: 1, minWidth: 0, minHeight: 52, justifyContent: 'center' }}
+          style={{ flex: 1, minWidth: 0, minHeight: 46, justifyContent: 'center' }}
         >
           <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6 }}>
             <T translate={false} bold size={15} numberOfLines={1} style={{ flexShrink: 1 }}>
@@ -128,8 +128,8 @@ export function MiniPlayer({ onOpen }: { onOpen: () => void }) {
             },
           ]}
         >
-          <Icon name="repeat" size={15} color={repeating ? p.onPrimary : p.primary} />
-          <T translate={false} bold size={12} color={repeating ? p.onPrimary : p.primary}>
+          <Icon name="repeat" size={13} color={repeating ? p.onPrimary : p.primary} />
+          <T translate={false} bold size={11} color={repeating ? p.onPrimary : p.primary}>
             {repeatLabel}
           </T>
         </Pressable>
@@ -174,11 +174,11 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingStart: 14, paddingEnd: 2 },
   badge: { borderRadius: 6, paddingHorizontal: 6, paddingVertical: 1 },
   pill: {
-    minHeight: 36,
+    minHeight: 30,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 10,
-    borderRadius: 18,
+    gap: 3,
+    paddingHorizontal: 8,
+    borderRadius: 15,
   },
 });

@@ -1,19 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Pressable, Switch, View } from 'react-native';
+import { ActivityIndicator, Pressable, Switch, View } from 'react-native';
 import { useAudio } from '../providers/audioContext';
 import { RepeatSheet } from './RepeatSheet';
 import { playbackSpeeds } from '../../../domain/audioPlayback';
-import {
-  Button,
-  Icon,
-  IconButton,
-  Notice,
-  Row,
-  Section,
-  Segments,
-  T,
-  s,
-} from '../../../shared/components';
+import { Button, Icon, IconButton, Notice, Row, Segments, T, s } from '../../../shared/components';
 import { usePalette } from '../../../shared/theme';
 import { useI18n } from '../../../i18n';
 import { chapterById } from '../../../content/quran';
@@ -22,6 +12,14 @@ import { AudioSeekBar } from './AudioSeekBar';
 import { MediaSettingsSheet } from './MediaSettings';
 import { audioTime, selectionTitle } from '../model/audioLabels';
 import { audioCopy } from '../model/audioCopy';
+
+function Label({ children }: { children: React.ReactNode }) {
+  return (
+    <T translate={false} muted bold size={12} style={{ marginTop: 10 }}>
+      {children}
+    </T>
+  );
+}
 
 /**
  * The full player, kept compact: what is playing (surah, reciter, riwaya),
@@ -53,10 +51,10 @@ export function AudioPlayerPanel({ onStopped }: { onStopped: () => void }) {
     ]!;
   return (
     <>
-      <T arabic translate={false} size={32} color={p.primary} style={{ textAlign: 'center' }}>
+      <T arabic translate={false} size={26} color={p.primary} style={{ textAlign: 'center' }}>
         {chapter.nameAr}
       </T>
-      <T translate={false} bold size={18} style={{ textAlign: 'center' }}>
+      <T translate={false} bold size={16} style={{ textAlign: 'center' }}>
         {selectionTitle(audio.selectionRange, format) ?? chapter.name}
       </T>
       <Pressable
@@ -68,11 +66,11 @@ export function AudioPlayerPanel({ onStopped }: { onStopped: () => void }) {
           alignSelf: 'center',
           flexDirection: 'row',
           alignItems: 'center',
-          gap: 8,
-          minHeight: 44,
+          gap: 6,
+          minHeight: 32,
           marginTop: 4,
-          paddingHorizontal: 12,
-          borderRadius: 22,
+          paddingHorizontal: 10,
+          borderRadius: 16,
           backgroundColor: p.subtle,
           opacity: pressed ? 0.7 : 1,
         })}
@@ -105,7 +103,7 @@ export function AudioPlayerPanel({ onStopped }: { onStopped: () => void }) {
           )}
         </T>
       ) : null}
-      <View style={{ marginTop: 12 }}>
+      <View style={{ marginTop: 8 }}>
         <AudioSeekBar />
       </View>
       <View style={[s.row, { justifyContent: 'space-between' }]}>
@@ -116,7 +114,7 @@ export function AudioPlayerPanel({ onStopped }: { onStopped: () => void }) {
           {audioTime(audio.duration)}
         </T>
       </View>
-      <View style={[s.row, { justifyContent: 'space-between', marginVertical: 8 }]}>
+      <View style={[s.row, { justifyContent: 'space-between', marginVertical: 2 }]}>
         <Pressable
           testID="player-speed"
           accessibilityRole="button"
@@ -135,13 +133,28 @@ export function AudioPlayerPanel({ onStopped }: { onStopped: () => void }) {
             void audio.seek(audio.position - audio.skipInterval);
           }}
         />
-        <Button
+        <Pressable
           testID="player-play"
-          title={t(audio.isPlaying ? 'app.quranAudioPause' : 'app.quranAudioPlay')}
-          icon={audio.isPlaying ? 'pause' : 'play'}
-          loading={audio.status === 'loading'}
+          accessibilityRole="button"
+          accessibilityLabel={t(audio.isPlaying ? 'app.quranAudioPause' : 'app.quranAudioPlay')}
+          accessibilityState={{ busy: audio.status === 'loading' }}
           onPress={audio.isPlaying ? audio.pause : audio.resume}
-        />
+          style={({ pressed }) => ({
+            width: 56,
+            height: 56,
+            borderRadius: 28,
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: p.primary,
+            opacity: pressed ? 0.8 : 1,
+          })}
+        >
+          {audio.status === 'loading' ? (
+            <ActivityIndicator color={p.onPrimary} />
+          ) : (
+            <Icon name={audio.isPlaying ? 'pause' : 'play'} size={24} color={p.onPrimary} />
+          )}
+        </Pressable>
         <IconButton
           name="fast-forward"
           label={format('audio.skipForward', audio.skipInterval)}
@@ -159,29 +172,45 @@ export function AudioPlayerPanel({ onStopped }: { onStopped: () => void }) {
         />
       </View>
       {audio.error && <Notice error message={t(audio.error)} onRetry={audio.resume} />}
-      <View style={[s.row, { gap: 8, marginTop: 8 }]}>
-        <Icon name="repeat" size={18} color={p.primary} />
-        <T translate={false} bold size={16} style={{ flex: 1 }}>
+      <View style={[s.row, { gap: 6, marginTop: 6 }]}>
+        <Icon name="repeat" size={15} color={p.primary} />
+        <T translate={false} bold size={13} style={{ flex: 1 }}>
           {audioCopy(locale, 'repeatHeading')}
         </T>
       </View>
       {audio.selection ? (
-        <View style={{ gap: 8, marginTop: 6 }}>
-          <T translate={false} size={13}>
+        <View style={{ gap: 6, marginTop: 4 }}>
+          <T translate={false} size={12}>
             {audioCopy(locale, 'repeatSelectionActive')} ·{' '}
             {audio.rounds ? format('repeat.round', audio.round, audio.rounds) : t('repeat.forever')}{' '}
             · {audio.queueIndex + 1}/{audio.queueLength}
           </T>
-          <Button
+          <Pressable
             testID="player-repeat-passage"
-            title={audioCopy(locale, 'otherVerses')}
-            icon="repeat"
-            variant="secondary"
+            accessibilityRole="button"
             onPress={() => setRepeatOpen(true)}
-          />
+            style={({ pressed }) => [
+              s.row,
+              {
+                alignSelf: 'flex-start',
+                gap: 6,
+                minHeight: 34,
+                paddingHorizontal: 12,
+                borderRadius: 16,
+                backgroundColor: p.subtle,
+                opacity: pressed ? 0.7 : 1,
+              },
+            ]}
+          >
+            <Icon name="repeat" size={14} color={p.primary} />
+            <T translate={false} bold size={13} color={p.primary}>
+              {audioCopy(locale, 'otherVerses')}
+            </T>
+          </Pressable>
         </View>
       ) : (
         <Segments
+          size="compact"
           value={audio.repeatEnabled ? 'surah' : 'off'}
           onChange={(value) => {
             if (value === 'verses') setRepeatOpen(true);
@@ -199,7 +228,7 @@ export function AudioPlayerPanel({ onStopped }: { onStopped: () => void }) {
         accessibilityRole="button"
         accessibilityState={{ expanded: more }}
         onPress={() => setMore((value) => !value)}
-        style={[s.row, { minHeight: 48, gap: 6, marginTop: 8 }]}
+        style={[s.row, { minHeight: 40, gap: 6, marginTop: 2 }]}
       >
         <Icon name={more ? 'chevron-up' : 'chevron-down'} size={16} color={p.primary} />
         <T translate={false} bold size={13} color={p.primary}>
@@ -208,8 +237,9 @@ export function AudioPlayerPanel({ onStopped }: { onStopped: () => void }) {
       </Pressable>
       {more ? (
         <>
-          <Section title={t('app.quranAudioPlaybackSpeed')} />
+          <Label>{t('app.quranAudioPlaybackSpeed')}</Label>
           <Segments
+            size="compact"
             value={String(audio.rate)}
             onChange={(value) => audio.setRate(Number(value))}
             options={playbackSpeeds.map((value) => ({
@@ -217,8 +247,9 @@ export function AudioPlayerPanel({ onStopped }: { onStopped: () => void }) {
               label: format('app.quranAudioPlaybackSpeedValue', value),
             }))}
           />
-          <Section title={t('audio.skipInterval')} />
+          <Label>{t('audio.skipInterval')}</Label>
           <Segments
+            size="compact"
             value={String(audio.skipInterval)}
             onChange={(value) => audio.setSkipInterval(Number(value))}
             options={[5, 10].map((value) => ({
@@ -237,17 +268,16 @@ export function AudioPlayerPanel({ onStopped }: { onStopped: () => void }) {
               />
             }
           />
-          <Section
-            title={
-              audio.sleepEndsAt
-                ? format(
-                    'audio.sleepTimerActive',
-                    Math.max(0, Math.ceil((audio.sleepEndsAt - now) / 60_000)),
-                  )
-                : t('audio.sleepTimer')
-            }
-          />
+          <Label>
+            {audio.sleepEndsAt
+              ? format(
+                  'audio.sleepTimerActive',
+                  Math.max(0, Math.ceil((audio.sleepEndsAt - now) / 60_000)),
+                )
+              : t('audio.sleepTimer')}
+          </Label>
           <Segments
+            size="compact"
             value={
               audio.sleepEndsAt ? String(Math.ceil((audio.sleepEndsAt - now) / 60_000)) : 'off'
             }
@@ -268,7 +298,7 @@ export function AudioPlayerPanel({ onStopped }: { onStopped: () => void }) {
             icon="headphones"
             variant="secondary"
             onPress={() => setMediaOpen(true)}
-            style={{ marginTop: 16 }}
+            style={{ marginTop: 12, minHeight: 40, paddingVertical: 8 }}
           />
         </>
       ) : null}
