@@ -2,7 +2,7 @@ import { initialState, type AppState } from '../models';
 import { defaultReadingJourney } from '../../domain/readingJourney';
 import { legacyWarshBookmarks } from '../../domain/mushafBookmarks';
 import { normalizeBookPresentation } from '../../domain/bookPresentation';
-import { normalizeDockDestinations } from '../../domain/dockPreferences';
+import { migrateSavedDockDestinations } from '../../domain/dockPreferences';
 import { restoreSurahPositions } from './readerPositions';
 import { normalizedRepeatReciter, normalizedRepeatRounds } from '../../domain/repeat';
 import { normalizeThemeMode } from '../../domain/themePreferences';
@@ -280,7 +280,7 @@ export function decodeState(raw: string): AppState {
             ? s.legacyAndroid.preferences.settings.hifz_tint_enabled
             : true,
       bookPresentation: normalizeBookPresentation(s.preferences.bookPresentation),
-      dockDestinations: normalizeDockDestinations(s.preferences.dockDestinations),
+      dockDestinations: migrateSavedDockDestinations(s.preferences.dockDestinations),
     },
   };
 }

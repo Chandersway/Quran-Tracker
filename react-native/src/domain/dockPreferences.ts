@@ -16,7 +16,9 @@
   'books',
 ] as const;
 export type DockDestinationId = (typeof dockDestinationIds)[number];
-export const defaultDockDestinations: DockDestinationId[] = ['stats', 'mushaf', 'groups'];
+export const defaultDockDestinations: DockDestinationId[] = ['stats', 'groups'];
+/** The pre-2026-11 default pinned Mushaf next to Surah/Hizb/Juz, which open the same reader. */
+const previousDefaultDockDestinations: DockDestinationId[] = ['stats', 'mushaf', 'groups'];
 export const maxDockDestinations = 3;
 
 /** Common reading indexes stay one tap away; custom pins and their saved limit are preserved. */
@@ -37,4 +39,13 @@ export function normalizeDockDestinations(value: unknown): DockDestinationId[] {
     }
   }
   return value.length > 0 && result.length === 0 ? [...defaultDockDestinations] : result;
+}
+
+/** Saved data still holding the untouched old default drops the duplicate Mushaf pin. */
+export function migrateSavedDockDestinations(value: unknown): DockDestinationId[] {
+  const normalized = normalizeDockDestinations(value);
+  return normalized.length === previousDefaultDockDestinations.length &&
+    normalized.every((id, index) => id === previousDefaultDockDestinations[index])
+    ? [...defaultDockDestinations]
+    : normalized;
 }

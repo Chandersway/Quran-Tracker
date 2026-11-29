@@ -13,24 +13,16 @@ import { decodeState } from '../src/state/persistence/decodeState';
 
 test('reading indexes remain directly reachable without changing custom pins', () => {
   const pinned = [...defaultDockDestinations];
-  assert.deepEqual(visibleDockDestinations(pinned), [
-    'stats',
-    'mushaf',
-    'groups',
-    'surah',
-    'hizb',
-    'juz',
-  ]);
+  assert.deepEqual(visibleDockDestinations(pinned), ['stats', 'groups', 'surah', 'hizb', 'juz']);
   assert.deepEqual(pinned, defaultDockDestinations);
   assert.deepEqual(visibleDockDestinations(['hizb', 'notes']), ['hizb', 'notes', 'surah', 'juz']);
 });
 
-test('missing preferences keep the original three destinations; explicit empty remains empty', () => {
+test('missing preferences use Home and Groups; explicit empty remains empty', () => {
   const saved = JSON.parse(JSON.stringify(initialState));
   delete saved.preferences.dockDestinations;
   assert.deepEqual(decodeState(JSON.stringify(saved)).preferences.dockDestinations, [
     'stats',
-    'mushaf',
     'groups',
   ]);
   saved.preferences.dockDestinations = [];
@@ -135,4 +127,18 @@ test('every saved choice maps to one visible destination with correct tab identi
     dockDestinations.find((item) => item.id === 'mushaf')?.id,
     dockDestinations.find((item) => item.id === 'library')?.id,
   );
+});
+
+test('the untouched old default drops its duplicate Mushaf pin; custom Mushaf pins stay', () => {
+  const load = (dockDestinations: unknown) =>
+    decodeState(
+      JSON.stringify({
+        ...initialState,
+        preferences: { ...initialState.preferences, dockDestinations },
+      }),
+    ).preferences.dockDestinations;
+  assert.deepEqual(load(['stats', 'mushaf', 'groups']), ['stats', 'groups']);
+  assert.deepEqual(load(['mushaf', 'notes']), ['mushaf', 'notes']);
+  assert.deepEqual(load(['groups', 'mushaf', 'stats']), ['groups', 'mushaf', 'stats']);
+  assert.equal(dockDestinations.find((item) => item.tab === 'Today')?.label, 'app.home');
 });
