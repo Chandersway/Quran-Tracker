@@ -25,7 +25,7 @@ export function GroupOverviewPanel({ backend, group }: { backend: Backend; group
       <ResourceState {...resource} onRetry={() => void resource.reload()} />
       <GroupProgressSummary group={group} rows={resource.value} />
       <Card style={{ gap: 10 }}>
-        <T bold size={20}>
+        <T bold size={16}>
           {t('group.bestReader')}
         </T>
         {(['bestWeek', 'bestMonth'] as const).map((period) => {
@@ -60,7 +60,7 @@ export function GroupOverviewPanel({ backend, group }: { backend: Backend; group
         ) : null}
       </Card>
       <Card style={{ gap: 10 }}>
-        <T bold size={20}>
+        <T bold size={16}>
           {t('group.recentActivity')}
         </T>
         {summary.recent.map(({ member: reader, entry }, index) => (

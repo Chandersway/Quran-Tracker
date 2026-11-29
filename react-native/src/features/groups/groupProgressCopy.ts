@@ -58,10 +58,37 @@ const copy = {
     ar: 'تم حفظ التقدم في المجموعة.',
   },
   languageUnknown: { en: 'Not specified', nl: 'Niet opgegeven', ar: 'غير محدد' },
+  yourRank: {
+    en: 'You are #{rank} of {total}',
+    nl: 'Jij staat #{rank} van {total}',
+    ar: 'أنت في المركز {rank} من {total}',
+  },
+  behindLeader: {
+    en: '{points} pt behind #1',
+    nl: '{points} pt achter #1',
+    ar: 'متأخر بـ {points} ن عن الأول',
+  },
+  youLead: { en: 'You are in the lead', nl: 'Jij staat bovenaan', ar: 'أنت في الصدارة' },
+  rankLabel: {
+    en: 'Rank {rank}, {name}, {points} points',
+    nl: 'Plaats {rank}, {name}, {points} punten',
+    ar: 'المركز {rank}، {name}، {points} نقطة',
+  },
 } as const;
 
 export function groupProgressText(key: keyof typeof copy, locale: Locale): string {
   return copy[key][locale];
+}
+
+/** Fills `{name}` placeholders in a group progress phrase. */
+export function groupProgressFormat(
+  key: keyof typeof copy,
+  locale: Locale,
+  values: Record<string, string>,
+): string {
+  return groupProgressText(key, locale).replace(/\{(\w+)\}/g, (match, name: string) =>
+    name in values ? values[name]! : match,
+  );
 }
 
 export function groupReadingLabel(

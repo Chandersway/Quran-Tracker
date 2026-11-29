@@ -3,14 +3,14 @@ import { View } from 'react-native';
 import type { Backend } from '../../../services/backend/backend';
 import type { Group } from '../../../services/backend/types';
 import type { GroupLeaderboardRow } from '../../../services/groups/groupTypes';
-import { groupPeriodPages } from '../../../services/groups/groupMetrics';
 import { canShareGroupProgress, groupProgressInput } from '../../../services/groups/groupProgress';
 import { useI18n } from '../../../i18n';
-import { Button, Card, Empty, Field, Notice, Row, Segments, T } from '../../../shared/components';
+import { Button, Card, Empty, Field, Notice, Segments, T } from '../../../shared/components';
 import { permitted, ResourceState, useGroupResource } from './groupUi';
 import { groupProgressText, groupReadingLabel } from '../groupProgressCopy';
 import { GroupProgressSummary } from './GroupProgressSummary';
 import { GroupMemberReadingSheet } from './GroupMemberReadingSheet';
+import { GroupLeaderboard, type LeaderboardPeriod } from './GroupLeaderboard';
 
 export function GroupProgressPanel({
   backend,
@@ -28,7 +28,7 @@ export function GroupProgressPanel({
     [backend, group.code],
     [] as GroupLeaderboardRow[],
   );
-  const [period, setPeriod] = useState<'total' | 'week' | 'month'>('total');
+  const [period, setPeriod] = useState<LeaderboardPeriod>('total');
   const [member, setMember] = useState<GroupLeaderboardRow | null>(null);
   const [unit, setUnit] = useState('page');
   const [amount, setAmount] = useState('1');
@@ -37,9 +37,6 @@ export function GroupProgressPanel({
   const [saved, setSaved] = useState('');
   const saving = useRef(false);
   const canShare = canShareGroupProgress(group);
-  const points = (row: GroupLeaderboardRow) =>
-    period === 'week' ? row.weeklyPoints : period === 'month' ? row.monthlyPoints : row.totalPoints;
-  const sorted = [...resource.value].sort((left, right) => points(right) - points(left));
   let input: ReturnType<typeof groupProgressInput> | null = null;
   try {
     input = groupProgressInput(unit, amount, reference);
@@ -85,7 +82,6 @@ export function GroupProgressPanel({
   return (
     <View style={{ gap: 14 }}>
       <ResourceState {...resource} onRetry={() => void resource.reload()} />
-      <GroupProgressSummary group={group} rows={resource.value} />
       <Segments
         value={period}
         options={[
@@ -95,40 +91,28 @@ export function GroupProgressPanel({
         ]}
         onChange={setPeriod}
       />
-      {sorted.length ? (
-        <T muted size={13}>
-          {groupProgressText('pointsExplain', locale)}
-        </T>
-      ) : null}
-      {sorted.map((row, index) => {
-        const pages = groupPeriodPages(row, period === 'week' ? 7 : period === 'month' ? 30 : null);
-        const mine = accountId !== undefined && row.userId === accountId;
-        return (
-          <Row
-            key={row.userId}
-            title={`${(index + 1).toLocaleString(locale)}. ${row.displayName}${mine ? ` (${groupProgressText('you', locale)})` : ''}`}
-            translateTitle={false}
-            translateSubtitle={false}
-            subtitle={`${pages.toLocaleString(locale)} ${groupProgressText('pagesUnit', locale)} · ${groupProgressText('streak', locale)} ${row.streak.toLocaleString(locale)}\n${groupProgressText(row.activeToday ? 'readToday' : 'noReadingToday', locale)}`}
-            trailing={
-              <T bold>
-                {points(row).toLocaleString(locale)} {t('app.points')}
-              </T>
-            }
-            onPress={() => setMember(row)}
-          />
-        );
-      })}
-      {!resource.busy && !resource.error && !sorted.length ? (
+      <GroupLeaderboard
+        rows={resource.value}
+        period={period}
+        accountId={accountId}
+        onSelect={setMember}
+      />
+      {!resource.busy && !resource.error && !resource.value.length ? (
         <Empty
           icon="activity"
           title={t('groups.reading.empty')}
           message={t('groups.reading.scope')}
         />
       ) : null}
+      {resource.value.length ? (
+        <T muted size={11}>
+          {groupProgressText('pointsExplain', locale)}
+        </T>
+      ) : null}
+      <GroupProgressSummary group={group} rows={resource.value} />
       {permitted(group, 'progress.create') ? (
         <Card style={{ gap: 12 }}>
-          <T size={20} bold>
+          <T size={17} bold>
             {t('app.groupProgress.addProgress')}
           </T>
           <Segments

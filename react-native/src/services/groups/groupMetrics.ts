@@ -191,3 +191,41 @@ export function groupContribution(
     },
   };
 }
+
+export type GroupStanding = {
+  row: GroupLeaderboardRow;
+  /** Competition rank: equal scores share a place (1, 1, 3). */
+  rank: number;
+  score: number;
+  /** Score relative to the leader, for the compact lead bar (0 when nobody has points). */
+  fraction: number;
+  mine: boolean;
+};
+
+/** Orders readers by the chosen score and places the viewer relative to the leader. */
+export function groupStandings(
+  rows: readonly GroupLeaderboardRow[],
+  score: (row: GroupLeaderboardRow) => number,
+  accountId?: string,
+) {
+  const sorted = [...rows]
+    .map((row) => ({ row, score: Math.max(0, score(row)) }))
+    .sort((left, right) => right.score - left.score);
+  const top = sorted[0]?.score ?? 0;
+  const standings: GroupStanding[] = [];
+  sorted.forEach(({ row, score: value }, index) => {
+    const previous = standings[index - 1];
+    standings.push({
+      row,
+      rank: previous && previous.score === value ? previous.rank : index + 1,
+      score: value,
+      fraction: top > 0 ? value / top : 0,
+      mine: accountId !== undefined && row.userId === accountId,
+    });
+  });
+  const me = standings.find((standing) => standing.mine) ?? null;
+  return {
+    standings,
+    me: me ? { rank: me.rank, behindLeader: top - me.score, total: standings.length } : null,
+  };
+}
