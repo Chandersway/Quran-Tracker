@@ -7,10 +7,13 @@ export function ProgressBar({
   value,
   label,
   color,
+  height = 7,
 }: {
   value: number;
   label: string;
   color?: string;
+  /** Slim bars (3–4) suit dense lists such as rankings. */
+  height?: number;
 }) {
   const p = usePalette();
   const { t } = useI18n();
@@ -24,8 +27,8 @@ export function ProgressBar({
         now: Math.round(Math.min(1, Math.max(0, value)) * 100),
       }}
       style={{
-        height: 7,
-        borderRadius: 4,
+        height,
+        borderRadius: height / 2,
         backgroundColor: p.line,
         overflow: 'hidden',
       }}
@@ -35,7 +38,7 @@ export function ProgressBar({
           height: '100%',
           width: `${Math.min(1, Math.max(0, value)) * 100}%`,
           backgroundColor: color ?? p.primary,
-          borderRadius: 4,
+          borderRadius: height / 2,
         }}
       />
     </View>

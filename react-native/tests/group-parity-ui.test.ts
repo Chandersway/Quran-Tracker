@@ -123,6 +123,7 @@ function progressPanel(permissions: string[], record: (...args: unknown[]) => Pr
       },
       './GroupProgressSummary': { GroupProgressSummary: 'GroupProgressSummary' },
       './GroupMemberReadingSheet': { GroupMemberReadingSheet: 'GroupMemberReadingSheet' },
+      './GroupLeaderboard': { GroupLeaderboard: 'GroupLeaderboard' },
     },
     {
       backend: { groups: { recordProgress: record } },
@@ -209,4 +210,72 @@ test('post text folds at six lines and expands/collapses without translating or 
     f.nodes().some((node) => node.type === 'Pressable'),
     false,
   );
+});
+
+function reader(userId: string, totalPoints: number, weeklyPoints = 0) {
+  return {
+    userId,
+    displayName: userId,
+    avatarUrl: null,
+    totalPoints,
+    weeklyPoints,
+    monthlyPoints: 0,
+    totalAyahs: totalPoints,
+    pages: 0,
+    streak: 0,
+    activeToday: false,
+    entries: [],
+  };
+}
+
+test('standings share a place on equal scores and place the viewer against the leader', () => {
+  const rows = [reader('b', 40), reader('a', 100), reader('me', 40), reader('d', 10)];
+  const { standings, me } = metrics.groupStandings(rows, (row) => row.totalPoints, 'me');
+  assert.deepEqual(
+    standings.map(({ row, rank, fraction }) => [row.userId, rank, fraction]),
+    [
+      ['a', 1, 1],
+      ['b', 2, 0.4],
+      ['me', 2, 0.4],
+      ['d', 4, 0.1],
+    ],
+  );
+  assert.deepEqual(me, { rank: 2, behindLeader: 60, total: 4 });
+  const empty = metrics.groupStandings([reader('x', 0)], (row) => row.totalPoints);
+  assert.equal(empty.standings[0]?.fraction, 0);
+  assert.equal(empty.me, null);
+});
+
+test('compact leaderboard shows slim rows ranked by the chosen period with the viewer marked', () => {
+  const selected: unknown[] = [];
+  const f = renderModule(
+    '../src/features/groups/components/GroupLeaderboard.tsx',
+    'GroupLeaderboard',
+    {
+      '../../../services/groups/groupMetrics': metrics,
+      '../groupProgressCopy': copy,
+      './FeedAvatar': { FeedAvatar: 'FeedAvatar' },
+    },
+    {
+      rows: [reader('a', 100, 5), reader('me', 50, 30)],
+      period: 'week',
+      accountId: 'me',
+      onSelect: (row: unknown) => selected.push(row),
+    },
+  );
+  f.render();
+  const rows = f.nodes().filter((node) => node.type === 'Pressable');
+  assert.equal(rows.length, 2);
+  assert.match(rows[0]!.props.accessibilityLabel, /^Rank 1, me, 30 points, You/);
+  assert.match(rows[1]!.props.accessibilityLabel, /^Rank 2, a, 5 points/);
+  assert.ok(rows.every((row) => row.props.style({ pressed: false }).minHeight >= 48));
+  const texts = f
+    .nodes()
+    .filter((node) => node.type === 'T')
+    .flatMap((node) => node.children)
+    .filter((child) => typeof child === 'string');
+  assert.ok(texts.includes('You are #1 of 2'));
+  assert.ok(texts.includes('You are in the lead'));
+  rows[1]!.props.onPress();
+  assert.equal((selected[0] as { userId: string }).userId, 'a');
 });
