@@ -15,7 +15,8 @@ import { Calendar } from '../../../shared/components/Calendar';
 import { usePalette } from '../../../shared/theme';
 
 /** Home chart from HizbOverviewCard.kt and ReadingHistoryDao.hizbCounts. */
-export function HizbOverviewCard() {
+/** `embedded` drops the Home spacing when the card sits in the statistics page. */
+export function HizbOverviewCard({ embedded = false }: { embedded?: boolean } = {}) {
   const { state, ownerId } = useAppStore();
   const { t, locale } = useI18n();
   const p = usePalette();
@@ -42,7 +43,7 @@ export function HizbOverviewCard() {
   const rangeText = `${date(range.from)} – ${date(range.through)}`;
   const valid = draft.from <= draft.through && draft.through <= today;
   return (
-    <Card ornament="zellij" style={{ marginTop: 24, gap: 12 }}>
+    <Card ornament="zellij" style={{ marginTop: embedded ? 0 : 24, gap: 12 }}>
       <T size={21} bold>
         {t('hizbOverview.title')}
       </T>

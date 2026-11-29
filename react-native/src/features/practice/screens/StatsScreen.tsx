@@ -22,6 +22,12 @@ import {
   ReadingHeatmap,
 } from '../components/StatsInsights';
 import { useGroupContributions } from '../hooks/useGroupContributions';
+import { HizbOverviewCard } from '../../home/components/HizbOverviewCard';
+import {
+  buildStatisticsWorkbook,
+  statisticsExportFileName,
+} from '../../../exporting/statisticsExport';
+import { shareExportFile } from '../../../services/storage/shareExportFile';
 
 type StatsTab = 'reading' | 'hifz' | 'groups';
 
@@ -30,12 +36,30 @@ export function StatsScreen() {
   const { state, dispatch } = useAppStore();
   const { t, locale } = useI18n();
   const [tab, setTab] = useState<StatsTab>('reading');
+  const [exporting, setExporting] = useState(false);
   const overview = useMemo(
     () => statsOverview(state.history, state.progress),
     [state.history, state.progress],
   );
   const best = useMemo(() => longestStreak(state.history), [state.history]);
   const number = (value: number) => value.toLocaleString(locale);
+
+  async function exportExcel() {
+    if (exporting) return;
+    setExporting(true);
+    try {
+      await shareExportFile(
+        buildStatisticsWorkbook(state, locale),
+        statisticsExportFileName(),
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'org.openxmlformats.spreadsheetml.sheet',
+      );
+    } catch {
+      Alert.alert(t('ui.stats.exportFailed'));
+    } finally {
+      setExporting(false);
+    }
+  }
 
   function confirmClear() {
     Alert.alert(t('ui.stats.clearTitle'), t('ui.stats.clearMessage'), [
@@ -79,6 +103,18 @@ export function StatsScreen() {
         {tab === 'reading' ? <ReadingTab /> : tab === 'hifz' ? <HifzTab /> : <GroupsTab />}
         <View style={[styles.clear, { borderTopColor: p.line }]}>
           <Button
+            title={t('ui.stats.exportAction')}
+            icon="download"
+            variant="secondary"
+            loading={exporting}
+            disabled={exporting}
+            onPress={() => void exportExcel()}
+            testID="stats-export"
+          />
+          <T muted size={12}>
+            {t('ui.stats.exportHint')}
+          </T>
+          <Button
             title={t('ui.stats.clearAction')}
             icon="trash-2"
             variant="danger"
@@ -98,6 +134,7 @@ function ReadingTab() {
   const { state } = useAppStore();
   return (
     <View style={{ gap: 16 }}>
+      <HizbOverviewCard embedded />
       <ReadingHeatmap history={state.history} />
       <ReadingBars history={state.history} />
       <DailyGoalCard goalDays={state.goalDays} history={state.history} />
