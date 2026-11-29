@@ -16,9 +16,9 @@ export const dockDestinations: DockDestination[] = [
   {
     id: 'stats',
     group: 'practice',
-    label: 'app.stats',
-    icon: 'pie-chart',
-    glyph: 'stats',
+    label: 'app.home',
+    icon: 'home',
+    glyph: 'home',
     tab: 'Today',
   },
   { id: 'mushaf', group: 'reading', label: 'app.mushaf', icon: 'book-open', glyph: 'surah' },

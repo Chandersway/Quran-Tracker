@@ -133,10 +133,10 @@ test('selector enforces three choices, restores defaults, and More groups destin
   nodes = app.render();
   assert.equal(
     nodes.filter((n) => n.type === 'Row').length,
-    catalog.dockDestinations.length - 6 + 4,
+    catalog.dockDestinations.length - 5 + 4,
   );
   assert.equal(
-    nodes.some((n) => n.type === 'Row' && n.props.title === 'app.stats'),
+    nodes.some((n) => n.type === 'Row' && n.props.title === 'app.home'),
     false,
   );
   assert.ok(nodes.some((n) => n.type === 'Row' && n.props.title === 'Your account'));
@@ -149,18 +149,20 @@ test('selector enforces three choices, restores defaults, and More groups destin
         n.props.accessibilityRole === 'checkbox' &&
         n.props.accessibilityLabel === label,
     )!;
+  checkbox('focus.menuTitle').props.onPress();
+  nodes = app.render();
   assert.equal(checkbox('navigation.notes').props.disabled, true);
-  assert.equal(checkbox('app.stats').props.accessibilityState.checked, true);
-  checkbox('app.stats').props.onPress();
+  assert.equal(checkbox('app.home').props.accessibilityState.checked, true);
+  checkbox('app.home').props.onPress();
   nodes = app.render();
   assert.equal(checkbox('navigation.notes').props.disabled, false);
   checkbox('navigation.notes').props.onPress();
   nodes = app.render();
-  assert.deepEqual(app.selected(), ['mushaf', 'groups', 'notes']);
+  assert.deepEqual(app.selected(), ['groups', 'focus', 'notes']);
   nodes
     .find((n) => n.type === 'Button' && n.props.title === 'ui.nav.restoreDefaults')!
     .props.onPress();
-  assert.deepEqual(app.selected(), ['stats', 'mushaf', 'groups']);
+  assert.deepEqual(app.selected(), ['stats', 'groups']);
 });
 
 test('lexicon, study sources and books are reachable from the grouped overflow', () => {
@@ -172,17 +174,19 @@ test('lexicon, study sources and books are reachable from the grouped overflow',
   assert.deepEqual(app.calls, [['LexiconSearch'], ['StudySources', undefined], ['Books']]);
 });
 
-test('Mushaf resumes its saved position and its separate library remains reachable', () => {
+test('Mushaf is no longer pinned but still resumes from More, next to its library', () => {
   const app = dock();
   let nodes = app.render();
-  nodes
-    .find(
+  assert.equal(
+    nodes.some(
       (n) =>
         n.type === 'Pressable' &&
         n.props.accessibilityRole === 'tab' &&
         n.props.accessibilityLabel === 'app.mushaf',
-    )!
-    .props.onPress();
+    ),
+    false,
+  );
+  nodes.find((n) => n.type === 'Row' && n.props.title === 'app.mushaf')!.props.onPress();
   nodes = app.render();
   nodes.find((n) => n.type === 'Row' && n.props.title === 'ui.nav.library')!.props.onPress();
   assert.deepEqual(app.calls, [['Mushaf', { page: 99 }], ['MushafLibrary']]);
