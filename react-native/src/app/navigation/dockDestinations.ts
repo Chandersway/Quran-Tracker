@@ -7,7 +7,7 @@ export type DockDestination = {
   label: string;
   icon: IconName;
   glyph?: DockSymbol;
-  tab?: 'Today' | 'Circle' | 'Quran' | 'Practice' | 'Juz' | 'Plan';
+  tab?: 'Today' | 'Circle' | 'Quran' | 'Practice' | 'Juz' | 'Khatma' | 'Plan';
   group: 'reading' | 'practice' | 'organize';
 };
 
@@ -40,6 +40,14 @@ export const dockDestinations: DockDestination[] = [
     tab: 'Practice',
   },
   { id: 'juz', group: 'reading', label: 'app.juz', icon: 'grid', glyph: 'juz', tab: 'Juz' },
+  {
+    id: 'khatma',
+    group: 'reading',
+    label: 'ui.nav.khatma',
+    icon: 'target',
+    glyph: 'khatma',
+    tab: 'Khatma',
+  },
   { id: 'mutashabihat', group: 'reading', label: 'navigation.mutashabihat', icon: 'repeat' },
   { id: 'notes', group: 'organize', label: 'navigation.notes', icon: 'edit-3' },
   { id: 'focus', group: 'practice', label: 'focus.menuTitle', icon: 'clock' },

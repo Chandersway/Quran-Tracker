@@ -13,9 +13,22 @@ import { decodeState } from '../src/state/persistence/decodeState';
 
 test('reading indexes remain directly reachable without changing custom pins', () => {
   const pinned = [...defaultDockDestinations];
-  assert.deepEqual(visibleDockDestinations(pinned), ['stats', 'groups', 'surah', 'hizb', 'juz']);
+  assert.deepEqual(visibleDockDestinations(pinned), [
+    'stats',
+    'groups',
+    'surah',
+    'hizb',
+    'juz',
+    'khatma',
+  ]);
   assert.deepEqual(pinned, defaultDockDestinations);
-  assert.deepEqual(visibleDockDestinations(['hizb', 'notes']), ['hizb', 'notes', 'surah', 'juz']);
+  assert.deepEqual(visibleDockDestinations(['hizb', 'notes']), [
+    'hizb',
+    'notes',
+    'surah',
+    'juz',
+    'khatma',
+  ]);
 });
 
 test('missing preferences use Home and Groups; explicit empty remains empty', () => {
@@ -120,6 +133,7 @@ test('every saved choice maps to one visible destination with correct tab identi
     surah: 'Quran',
     hizb: 'Practice',
     juz: 'Juz',
+    khatma: 'Khatma',
     agenda: 'Plan',
   });
   assert.equal(dockDestinations.find((item) => item.id === 'mushaf')?.tab, undefined);

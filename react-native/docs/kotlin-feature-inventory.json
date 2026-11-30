@@ -310,7 +310,7 @@
       "reactNativeEvidence": [
         {
           "path": "src/app/navigation/MainTabs.tsx",
-          "line": 10,
+          "line": 11,
           "symbol": "export function MainTabs"
         }
       ],
@@ -20854,7 +20854,7 @@
           "candidateReactNativeEvidence": [
             {
               "path": "src/app/navigation/MainTabs.tsx",
-              "line": 18,
+              "line": 19,
               "symbol": "HizbScreen"
             }
           ],

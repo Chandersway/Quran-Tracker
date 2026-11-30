@@ -10,6 +10,7 @@ export type RootStack = {
         Quran: undefined;
         Practice: undefined;
         Juz: undefined;
+        Khatma: undefined;
         Plan: { planId?: string } | undefined;
         Circle: undefined;
       }>
@@ -22,7 +23,6 @@ export type RootStack = {
   Stats: undefined;
   Goals: { date?: string; quickCheckIn?: boolean } | undefined;
   ReadingPlan: undefined;
-  Khatma: undefined;
   Notifications: undefined;
   Settings: undefined;
   Bookmarks: undefined;

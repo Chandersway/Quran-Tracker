@@ -62,6 +62,9 @@ export function KhatmaScreen() {
   });
   return (
     <Screen reveal={false}>
+      <T bold size={32} style={{ letterSpacing: -0.8, marginBottom: 16 }}>
+        {c('title')}
+      </T>
       <Card style={{ alignItems: 'center', gap: 14, paddingVertical: 24 }}>
         <ProgressRing
           size={170}

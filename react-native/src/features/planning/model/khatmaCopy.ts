@@ -82,16 +82,6 @@ const copy = {
     nl: "Tik nogmaals om alle gelezen aya's te wissen. Voltooide khatmas blijven staan.",
     ar: 'اضغط مرة أخرى لمسح كل الآيات المقروءة. تبقى الختمات المكتملة.',
   },
-  shortcutHint: {
-    en: '%1$s%% · %2$s pages remaining',
-    nl: "%1$s%% · nog %2$s pagina's",
-    ar: '%1$s%% · بقي %2$s صفحة',
-  },
-  shortcutEmpty: {
-    en: 'Fill in how far you have read',
-    nl: 'Vul in tot waar je hebt gelezen',
-    ar: 'سجّل إلى أين وصلت في القراءة',
-  },
 } as const;
 
 export type KhatmaCopyKey = keyof typeof copy;

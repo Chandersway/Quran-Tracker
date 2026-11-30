@@ -1,7 +1,7 @@
 import React from 'react';
 import Svg, { Circle, Path } from 'react-native-svg';
 
-export type DockSymbol = 'home' | 'surah' | 'hizb' | 'juz' | 'stats' | 'groups' | 'more';
+export type DockSymbol = 'home' | 'surah' | 'hizb' | 'juz' | 'khatma' | 'stats' | 'groups' | 'more';
 /** One optical weight; geometry echoes manuscript folios and the pointed arch. */
 export function DockGlyph({ symbol, color }: { symbol: DockSymbol; color: string }) {
   return (
@@ -36,6 +36,13 @@ export function DockGlyph({ symbol, color }: { symbol: DockSymbol; color: string
         <>
           <Path d="M5 24V10c0-4 4-6 9-8 5 2 9 4 9 8v14H5ZM9 10h10M9 14h10M9 18h10" />
           <Path d="M9 24v-2h10v2" />
+        </>
+      )}
+      {symbol === 'khatma' && (
+        <>
+          <Path d="M14 3a11 11 0 1 1-11 11" />
+          <Path d="M3 14A11 11 0 0 1 14 3" strokeDasharray="2 3" />
+          <Path d="m9.5 14 3 3 6-6" />
         </>
       )}
       {symbol === 'stats' && (

@@ -34,8 +34,6 @@ import {
 } from '../../features/planning/components/PlanningReminderCoordinator';
 import { HomeWidgetSync } from '../../features/homeWidget/components/HomeWidgetSync';
 import { ReadingPlanScreen } from '../../features/planning/screens/ReadingPlanScreen';
-import { KhatmaScreen } from '../../features/planning/screens/KhatmaScreen';
-import { khatmaCopy } from '../../features/planning/model/khatmaCopy';
 import { FocusFloatingTimer } from '../../features/practice/providers/FocusProvider';
 import { ChecklistScreen } from '../../features/practice/screens/ChecklistScreen';
 import { FocusScreen } from '../../features/practice/screens/FocusScreen';
@@ -230,11 +228,6 @@ export function AppNavigator() {
                     name="ReadingPlan"
                     component={ReadingPlanScreen}
                     options={{ title: t('readingPlan.Mijn leesplan') }}
-                  />
-                  <Stack.Screen
-                    name="Khatma"
-                    component={KhatmaScreen}
-                    options={{ title: khatmaCopy(locale, 'title') }}
                   />
                   <Stack.Screen
                     name="Notifications"

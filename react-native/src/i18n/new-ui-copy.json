@@ -171,6 +171,12 @@
       "ar": "تم",
       "reason": "Returns from navigation selection to More"
     },
+    "ui.nav.khatma": {
+      "en": "Khatma",
+      "nl": "Khatma",
+      "ar": "الختمة",
+      "reason": "Dock tab for the manual khatma completion page"
+    },
     "ui.nav.library": {
       "en": "Mushaf library",
       "nl": "Mushafbibliotheek",
