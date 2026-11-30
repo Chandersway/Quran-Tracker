@@ -5,6 +5,7 @@
   'surah',
   'hizb',
   'juz',
+  'khatma',
   'mutashabihat',
   'notes',
   'focus',
@@ -21,9 +22,9 @@ export const defaultDockDestinations: DockDestinationId[] = ['stats', 'groups'];
 const previousDefaultDockDestinations: DockDestinationId[] = ['stats', 'mushaf', 'groups'];
 export const maxDockDestinations = 3;
 
-/** Common reading indexes stay one tap away; custom pins and their saved limit are preserved. */
+/** Common reading indexes and khatma progress stay one tap away; custom pins and their saved limit are preserved. */
 export function visibleDockDestinations(pinned: DockDestinationId[]): DockDestinationId[] {
-  return [...new Set<DockDestinationId>([...pinned, 'surah', 'hizb', 'juz'])];
+  return [...new Set<DockDestinationId>([...pinned, 'surah', 'hizb', 'juz', 'khatma'])];
 }
 
 /** Missing or malformed preferences use defaults; an explicitly empty selection is valid. */

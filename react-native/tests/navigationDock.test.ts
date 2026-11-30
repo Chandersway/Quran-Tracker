@@ -133,7 +133,7 @@ test('selector enforces three choices, restores defaults, and More groups destin
   nodes = app.render();
   assert.equal(
     nodes.filter((n) => n.type === 'Row').length,
-    catalog.dockDestinations.length - 5 + 4,
+    catalog.dockDestinations.length - 6 + 4,
   );
   assert.equal(
     nodes.some((n) => n.type === 'Row' && n.props.title === 'app.home'),

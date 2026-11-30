@@ -1,5 +1,6 @@
 import { initialState, type AppState } from '../models';
 import { defaultReadingJourney } from '../../domain/readingJourney';
+import { defaultKhatmaProgress, isKhatmaProgress } from '../../domain/khatmaProgress';
 import { legacyWarshBookmarks } from '../../domain/mushafBookmarks';
 import { normalizeBookPresentation } from '../../domain/bookPresentation';
 import { migrateSavedDockDestinations } from '../../domain/dockPreferences';
@@ -250,6 +251,7 @@ export function decodeState(raw: string): AppState {
     ),
     surahPositions: optional(record(number)),
     readingJourney: optional(nullable(readingJourney)),
+    khatmaProgress: optional(isKhatmaProgress),
     legacyAndroid: optional(nullable(legacyAndroid)),
   };
   for (const [key, check] of Object.entries(checks)) {
@@ -264,6 +266,7 @@ export function decodeState(raw: string): AppState {
     mushafBookmarks:
       s.mushafBookmarks ?? legacyWarshBookmarks(s.legacyAndroid?.readerBookmarks ?? {}),
     readingJourney: s.readingJourney ?? s.legacyAndroid?.journey ?? defaultReadingJourney,
+    khatmaProgress: s.khatmaProgress ?? defaultKhatmaProgress,
     preferences: {
       ...initialState.preferences,
       ...s.preferences,

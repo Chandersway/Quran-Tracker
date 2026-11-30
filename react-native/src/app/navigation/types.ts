@@ -10,6 +10,7 @@ export type RootStack = {
         Quran: undefined;
         Practice: undefined;
         Juz: undefined;
+        Khatma: undefined;
         Plan: { planId?: string } | undefined;
         Circle: undefined;
       }>

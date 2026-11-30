@@ -310,7 +310,7 @@
       "reactNativeEvidence": [
         {
           "path": "src/app/navigation/MainTabs.tsx",
-          "line": 10,
+          "line": 11,
           "symbol": "export function MainTabs"
         }
       ],
@@ -1090,12 +1090,12 @@
       "reactNativeEvidence": [
         {
           "path": "src/state/reducer.ts",
-          "line": 423,
+          "line": 439,
           "symbol": "case 'mushaf/position'"
         },
         {
           "path": "src/state/reducer.ts",
-          "line": 445,
+          "line": 461,
           "symbol": "case 'mushaf/bookmark'"
         },
         {
@@ -20854,7 +20854,7 @@
           "candidateReactNativeEvidence": [
             {
               "path": "src/app/navigation/MainTabs.tsx",
-              "line": 18,
+              "line": 19,
               "symbol": "HizbScreen"
             }
           ],

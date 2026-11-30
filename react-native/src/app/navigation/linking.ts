@@ -12,7 +12,7 @@ export const linking: LinkingOptions<RootStack> = {
       Account: 'auth',
       Group: 'group/:code',
       Goals: 'goals',
-      Main: { screens: { Plan: 'plan' } },
+      Main: { screens: { Plan: 'plan', Khatma: 'khatma' } },
       Reader: { path: 'read/:surah', parse: verse },
       // Home-screen widget: qurantracker://mushaf/2?ayah=142[&endSurah=..&endAyah=..&planId=..]
       Mushaf: { path: 'mushaf/:surah', parse: verse },

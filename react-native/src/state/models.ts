@@ -4,6 +4,7 @@ import type { QuranProgressKind } from '../domain/quran';
 import type { ThemeMode } from '../domain/themePreferences';
 import { defaultReadingJourney, type ReadingJourneyConfiguration } from '../domain/readingJourney';
 import { defaultDockDestinations, type DockDestinationId } from '../domain/dockPreferences';
+import { defaultKhatmaProgress, type KhatmaProgress } from '../domain/khatmaProgress';
 
 export type Language = 'en' | 'nl' | 'ar';
 export type BookPresentation = 'selectable' | 'original';
@@ -167,6 +168,8 @@ export type AppState = {
   goalDays: GoalDay[];
   journeys: Journey[];
   readingJourney: ReadingJourneyConfiguration;
+  /** Manually entered khatma completion (which ayahs were read). */
+  khatmaProgress: KhatmaProgress;
   bookmarks: Bookmark[];
   mushafBookmarks: MushafBookmark[];
   mushafPositions: Partial<Record<MushafEdition, number>>;
@@ -220,6 +223,7 @@ export const initialState: AppState = {
   goalDays: [],
   journeys: [],
   readingJourney: defaultReadingJourney,
+  khatmaProgress: defaultKhatmaProgress,
   bookmarks: [],
   mushafBookmarks: [],
   mushafPositions: {},
