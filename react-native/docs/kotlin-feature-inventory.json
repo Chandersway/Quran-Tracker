@@ -1090,12 +1090,12 @@
       "reactNativeEvidence": [
         {
           "path": "src/state/reducer.ts",
-          "line": 423,
+          "line": 439,
           "symbol": "case 'mushaf/position'"
         },
         {
           "path": "src/state/reducer.ts",
-          "line": 445,
+          "line": 461,
           "symbol": "case 'mushaf/bookmark'"
         },
         {

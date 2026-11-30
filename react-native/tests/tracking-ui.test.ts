@@ -144,6 +144,7 @@ function mount(
     '../../notes/components/NoteCountButton': { NoteCountButton: 'NoteCountButton' },
     '../../planning/components/ReadingJourneyPanel': { ReadingJourneyPanel: 'ReadingJourneyPanel' },
     '../components/AgendaCalendar': { AgendaCalendar: 'AgendaCalendar' },
+    '../components/KhatmaProgressCard': { KhatmaProgressCard: 'KhatmaProgressCard' },
     '../../../services/notifications/planningReminders': reminders,
     '../../../services/notifications/localReminders': {
       loadLocalNotifications: async () => ({ enabled: true, daily: true }),

@@ -24,6 +24,7 @@ import {
   s,
 } from '../../../shared/components';
 import { AgendaCalendar } from '../components/AgendaCalendar';
+import { KhatmaProgressCard } from '../components/KhatmaProgressCard';
 import {
   agendaReminderPreset,
   orderedAgendaPlans,
@@ -414,6 +415,7 @@ export function PlanningScreen() {
           }}
         />
       )}
+      <KhatmaProgressCard />
       <Card color={p.lime} style={{ marginTop: 24 }}>
         <Icon name="map" color={p.onLime} size={27} />
         <T bold size={23} color={p.onLime} style={{ marginTop: 16 }}>
