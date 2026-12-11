@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { getHizbOpening } from '../../../content/hizb';
 import { preferredMushafEdition } from '../../../domain/bookPresentation';
+import { hizbRubStarts } from '../../../domain/quranNavigation';
 import {
   availableTranslations,
   getAyahTranslation,
@@ -29,6 +30,64 @@ const openCopy = {
   en: 'Open hizb',
   ar: 'فتح الحزب',
 } as const;
+
+const openRubCopy = {
+  nl: 'Rub openen',
+  en: 'Open rub',
+  ar: 'فتح الربع',
+} as const;
+
+/**
+ * The four rubs (quarters) of a hizb as direct reader links. Each starts where the
+ * chosen mushaf starts that rub: the verified Warsh starts in Warsh, Hafs otherwise.
+ */
+export function HizbRubButtons({
+  number,
+  onOpenRub,
+}: {
+  number: number;
+  onOpenRub: (quarter: number) => void;
+}) {
+  const { state } = useAppStore();
+  const { t, format, locale } = useI18n();
+  const p = usePalette();
+  const starts = hizbRubStarts(preferredMushafEdition(state.preferences.mushaf), number);
+  return (
+    <View style={{ gap: 6, marginTop: 8 }}>
+      <T translate={false} muted size={12}>
+        {openRubCopy[locale]}
+      </T>
+      <View style={{ flexDirection: 'row', gap: 6 }}>
+        {starts.map(({ quarter, surah, ayah }) => (
+          <Pressable
+            key={quarter}
+            testID={`hizb_rub_open_${number}_${quarter}`}
+            accessibilityRole="button"
+            accessibilityLabel={`${openRubCopy[locale]} · ${format('common.hizbNumber', number)} · ${t('unit.rub')} ${quarter} · ${surah}:${ayah}`}
+            onPress={() => onOpenRub(quarter)}
+            style={({ pressed }) => ({
+              flex: 1,
+              minHeight: 48,
+              alignItems: 'center',
+              justifyContent: 'center',
+              paddingVertical: 6,
+              borderRadius: 10,
+              backgroundColor: p.subtle,
+              opacity: pressed ? 0.7 : 1,
+            })}
+          >
+            <T translate={false} size={13} bold color={p.primary}>
+              {`${t('unit.rub')} ${quarter}`}
+            </T>
+            <T translate={false} muted size={11}>
+              {`${surah}:${ayah}`}
+            </T>
+          </Pressable>
+        ))}
+      </View>
+    </View>
+  );
+}
 
 /**
  * The opening verse of a hizb. With `onOpen` the verse itself and an explicit

@@ -138,6 +138,7 @@ function mount(
     '../components/QuickCheckInSheet': { QuickCheckInSheet: 'QuickCheckInSheet' },
     '../../quran/components/HizbOpeningPreview': {
       HizbOpeningPreview: 'HizbOpeningPreview',
+      HizbRubButtons: 'HizbRubButtons',
       HizbTitle: 'HizbTitle',
     },
     '../../quran/components/PartActionsSheet': { PartActionsSheet: 'PartActionsSheet' },
@@ -249,6 +250,57 @@ test('multi-Hizb quick-check makes one durable batch with one history row and fo
   for (const number of [1, 2])
     for (const quarter of [1, 2, 3, 4])
       assert.equal(app.state().progress[`rub_${number}_${quarter}`]?.readCount, 1);
+});
+
+test('Hizb tab opens a single rub at the chosen mushaf start, also from the rub sheet', () => {
+  const app = mount('ProgressScreen');
+  const rubs = findElement(app.render(), 'HizbRubButtons', 'number', 1);
+  (rubs.props.onOpenRub as (quarter: number) => void)(3);
+  assert.deepEqual(app.navigations.at(-1), [
+    'Mushaf',
+    {
+      surah: 2,
+      ayah: 44,
+      endSurah: 2,
+      endAyah: 59,
+      readingTarget: { kind: 'rub', number: 1, subId: 3, name: 'tracker.hizbRubTitle:1,¾' },
+    },
+  ]);
+  const warsh = structuredClone(initialState);
+  warsh.preferences.mushaf = 'warsh_maknoon';
+  const warshApp = mount('ProgressScreen', warsh);
+  const warshRubs = findElement(warshApp.render(), 'HizbRubButtons', 'number', 1);
+  (warshRubs.props.onOpenRub as (quarter: number) => void)(3);
+  const route = warshApp.navigations.at(-1)![1] as { surah: number; ayah: number };
+  assert.deepEqual([route.surah, route.ayah], [2, 42]);
+  // The rub registration sheet now also offers to open that rub.
+  const pill = findElement(
+    warshApp.render(),
+    'Pressable',
+    'accessibilityLabel',
+    'common.hizbNumber:2 · unit.rub 2 · app.timesRead:0',
+  );
+  press(pill);
+  const sheet = elements(warshApp.render(), 'PartActionsSheet')[0]!;
+  assert.deepEqual(JSON.parse(JSON.stringify(sheet.props.target)), {
+    kind: 'rub',
+    number: 2,
+    subId: 2,
+  });
+  (sheet.props.onOpen as () => void)();
+  const fromSheet = warshApp.navigations.at(-1)![1] as {
+    surah: number;
+    ayah: number;
+    readingTarget: unknown;
+  };
+  const start = quranNavigation.resolveRubStart('warsh_maknoon', 2, 2);
+  assert.deepEqual([fromSheet.surah, fromSheet.ayah], [start.surah, start.ayah]);
+  assert.deepEqual(fromSheet.readingTarget, {
+    kind: 'rub',
+    number: 2,
+    subId: 2,
+    name: 'tracker.hizbRubTitle:2,½',
+  });
 });
 
 test('Practice bulk success waits for the durable batch and a failed retry does not double-count', async () => {

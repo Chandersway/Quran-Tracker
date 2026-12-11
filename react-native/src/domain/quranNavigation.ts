@@ -1,5 +1,5 @@
 import warshStarts from '../content/generated/warsh_rub_starts.json';
-import { chapters, divisions, getAyahs, normalizeSearch } from '../content/quran';
+import { chapters, divisionEnd, divisions, getAyahs, normalizeSearch } from '../content/quran';
 import { hafsReferences, pageSegments } from '../content/mushafGeometry';
 import type { Ayah, Division } from '../content/types';
 import type { MushafEdition } from '../state/models';
@@ -40,6 +40,35 @@ export function resolveRubStart(edition: MushafEdition, hizb: number, quarter: n
   )
     throw new Error('Unverified Warsh rub boundary');
   return { surah: start.surah, ayah: start.ayah, page: start.page, printedAyah: start.printedAyah };
+}
+
+/** The four rub (quarter) starts of one hizb, as the chosen mushaf opens them. */
+export function hizbRubStarts(
+  edition: MushafEdition,
+  hizb: number,
+): Array<RubStart & { quarter: number }> {
+  return [1, 2, 3, 4].map((quarter) => ({ quarter, ...resolveRubStart(edition, hizb, quarter) }));
+}
+
+/**
+ * Reader route for one rub of a hizb. The start follows the chosen mushaf (verified
+ * Warsh starts in Warsh); the end keeps the canonical range, like whole hizbs do.
+ */
+export function rubReadingContext(
+  edition: MushafEdition,
+  hizb: number,
+  quarter: number,
+  name: string,
+): ReadingContext & { ayah: number; endSurah: number; endAyah: number } {
+  const start = resolveRubStart(edition, hizb, quarter);
+  const end = divisionEnd((hizb - 1) * 4 + quarter);
+  return {
+    surah: start.surah,
+    ayah: start.ayah,
+    endSurah: end.surah,
+    endAyah: end.ayah,
+    readingTarget: { kind: 'rub', number: hizb, subId: quarter, name },
+  };
 }
 
 /** Division rows as the chosen mushaf starts them; Warsh rows use the verified Warsh starts. */

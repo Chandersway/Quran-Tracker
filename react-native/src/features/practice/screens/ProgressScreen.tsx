@@ -26,8 +26,12 @@ import { useAppNavigation } from '../../../app/navigation/types';
 import { useI18n } from '../../../i18n';
 import { getHizbOpening } from '../../../content/hizb';
 import { preferredMushafEdition } from '../../../domain/bookPresentation';
-import { editionDivisions } from '../../../domain/quranNavigation';
-import { HizbOpeningPreview, HizbTitle } from '../../quran/components/HizbOpeningPreview';
+import { editionDivisions, rubReadingContext } from '../../../domain/quranNavigation';
+import {
+  HizbOpeningPreview,
+  HizbRubButtons,
+  HizbTitle,
+} from '../../quran/components/HizbOpeningPreview';
 import { PartActionsSheet, type PartActionTarget } from '../../quran/components/PartActionsSheet';
 import { hifzCardColors } from '../../../domain/hifzPresentation';
 import { firstUnreadPartition, partitionReadStatus } from '../../../domain/progressActions';
@@ -80,6 +84,18 @@ export function ProgressScreen({
       endAyah: end.ayah,
       readingTarget: { kind: mode, ...reference(n), name: label(n) },
     });
+  }
+  /** One rub inside a hizb, opened at the chosen mushaf's start for that rub. */
+  function openRub(hizb: number, quarter: number) {
+    nav.navigate(
+      'Mushaf',
+      rubReadingContext(
+        preferredMushafEdition(state.preferences.mushaf),
+        hizb,
+        quarter,
+        format('tracker.hizbRubTitle', hizb, ['¼', '½', '¾', '1'][quarter - 1]!),
+      ),
+    );
   }
   async function checkIn() {
     if (ownerId === null) return;
@@ -256,6 +272,9 @@ export function ProgressScreen({
                 )}
               </View>
               {mode === 'hizb' && <HizbOpeningPreview number={n} />}
+              {mode === 'hizb' && (
+                <HizbRubButtons number={n} onOpenRub={(quarter) => openRub(n, quarter)} />
+              )}
               {juzStart && (
                 <View style={{ gap: 4, paddingTop: 6 }}>
                   <T translate={false} muted size={12}>
@@ -380,7 +399,15 @@ export function ProgressScreen({
           </View>
         </View>
       )}
-      <PartActionsSheet target={partAction} onClose={() => setPartAction(null)} />
+      <PartActionsSheet
+        target={partAction}
+        onClose={() => setPartAction(null)}
+        onOpen={
+          partAction?.kind === 'rub'
+            ? () => openRub(partAction.number, partAction.subId ?? 1)
+            : undefined
+        }
+      />
       <Sheet
         visible={editing !== null}
         title={format('tracker.hifzScoreTitle', editing ? label(editing) : '')}

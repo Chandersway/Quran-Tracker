@@ -14,10 +14,10 @@ import { useAppNavigation } from '../../../app/navigation/types';
 import { useAppStore } from '../../../state/store';
 import { useI18n } from '../../../i18n';
 import { SurahActionsSheet } from '../components/SurahActionsSheet';
-import { HizbOpeningPreview, HizbTitle } from '../components/HizbOpeningPreview';
+import { HizbOpeningPreview, HizbRubButtons, HizbTitle } from '../components/HizbOpeningPreview';
 import { PartActionsSheet, type PartActionTarget } from '../components/PartActionsSheet';
 import { AyahSearchResults, quranSearchCopy } from '../components/AyahSearchResults';
-import { editionDivisions, searchQuran } from '../../../domain/quranNavigation';
+import { editionDivisions, rubReadingContext, searchQuran } from '../../../domain/quranNavigation';
 import { preferredMushafEdition } from '../../../domain/bookPresentation';
 import { hifzCardColors } from '../../../domain/hifzPresentation';
 import { NoteCountButton } from '../../notes/components/NoteCountButton';
@@ -83,6 +83,18 @@ export function QuranScreen() {
         name: `${kind} ${kind === 'rub' ? d.id : number}`,
       },
     });
+  }
+  /** A single rub inside a hizb, opened at the chosen mushaf's start for that rub. */
+  function openRub(hizb: number, quarter: number) {
+    nav.navigate(
+      'Mushaf',
+      rubReadingContext(
+        edition,
+        hizb,
+        quarter,
+        format('tracker.hizbRubTitle', hizb, ['¼', '½', '¾', '1'][quarter - 1]!),
+      ),
+    );
   }
   function partActions(d: Division) {
     const kind = mode === 'juz' ? 'juz' : mode === 'hizb' ? 'hizb' : 'rub';
@@ -311,6 +323,7 @@ export function QuranScreen() {
                   />
                 </View>
                 <HizbOpeningPreview number={d.hizb} onOpen={() => openPart(d)} />
+                <HizbRubButtons number={d.hizb} onOpenRub={(quarter) => openRub(d.hizb, quarter)} />
               </View>
             ) : (
               <View
