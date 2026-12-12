@@ -1,8 +1,10 @@
+import type { ProgressTrack } from '../../../domain/tahajjudProgress';
 import type { Language } from '../../../state/models';
 
 /** Copy for the manual khatma completion page (new RN feature, no Kotlin source). */
 const copy = {
   title: { en: 'Khatma progress', nl: 'Khatma-voortgang', ar: 'تقدّم الختمة' },
+  intro: { en: '', nl: '', ar: '' },
   ringCaption: {
     en: 'Complete the Quran (khatm)',
     nl: 'De hele Koran uitlezen (khatm)',
@@ -85,11 +87,55 @@ const copy = {
 } as const;
 
 export type KhatmaCopyKey = keyof typeof copy;
+type Entry = { en: string; nl: string; ar: string };
 
-export function khatmaCopy(locale: Language, key: KhatmaCopyKey, ...args: string[]): string {
-  let text: string = copy[key][locale];
-  args.forEach((value, index) => {
-    text = text.replace(`%${index + 1}$s`, value);
-  });
-  return text.replace('%%', '%');
+/** Tahajjud reuses the khatma page; only the wording that names the goal differs. */
+const tahajjudCopy: Partial<Record<KhatmaCopyKey, Entry>> = {
+  title: { en: 'Tahajjud progress', nl: 'Tahajjud-voortgang', ar: 'تقدّم التهجد' },
+  intro: {
+    en: 'Track what you recite in tahajjud through the whole Quran, separate from your khatma. Tap a surah to enter ayahs or ranges.',
+    nl: "Houd bij wat je in tahajjud door de hele Koran reciteert, los van je khatma. Tik op een soera om aya's of reeksen in te vullen.",
+    ar: 'تابع ما تقرؤه في التهجد عبر القرآن كله، منفصلًا عن ختمتك. اضغط على سورة لإدخال الآيات أو النطاقات.',
+  },
+  ringCaption: {
+    en: 'The whole Quran in tahajjud',
+    nl: 'De hele Koran in tahajjud',
+    ar: 'القرآن كاملًا في التهجد',
+  },
+  completions: {
+    en: 'Completed in tahajjud',
+    nl: 'Voltooid in tahajjud',
+    ar: 'الختمات في التهجد',
+  },
+  readUntil: { en: 'I recited up to…', nl: 'Ik heb gereciteerd tot…', ar: 'قرأتُ في التهجد حتى…' },
+  readUntilHint: {
+    en: 'Everything from where you continue up to this ayah is marked as recited.',
+    nl: 'Alles vanaf waar je verdergaat tot en met deze aya wordt als gereciteerd gemarkeerd.',
+    ar: 'يُعلَّم كل ما بين موضع المتابعة وهذه الآية كمقروء في التهجد.',
+  },
+  continueReading: { en: 'Continue tonight', nl: 'Vannacht verder', ar: 'تابع الليلة' },
+  finishedTitle: {
+    en: 'You recited the whole Quran in tahajjud',
+    nl: 'Je hebt de hele Koran in tahajjud gereciteerd',
+    ar: 'أتممتَ القرآن كاملًا في التهجد',
+  },
+  finish: {
+    en: 'Count this round and start again',
+    nl: 'Deze ronde meetellen en opnieuw beginnen',
+    ar: 'احتسب هذه الختمة وابدأ من جديد',
+  },
+  resetConfirm: {
+    en: 'Tap again to clear every recited ayah. Completed rounds stay.',
+    nl: "Tik nogmaals om alle gereciteerde aya's te wissen. Voltooide rondes blijven staan.",
+    ar: 'اضغط مرة أخرى لمسح كل الآيات المقروءة في التهجد. تبقى الختمات المكتملة.',
+  },
+};
+
+export function khatmaCopy(
+  locale: Language,
+  key: KhatmaCopyKey,
+  track: ProgressTrack = 'khatma',
+): string {
+  const entry: Entry = (track === 'tahajjud' && tahajjudCopy[key]) || copy[key];
+  return entry[locale];
 }

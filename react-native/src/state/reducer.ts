@@ -17,7 +17,9 @@ import {
   resetKhatma,
   type AyahPosition,
   type AyahRange,
+  type KhatmaProgress,
 } from '../domain/khatmaProgress';
+import type { ProgressTrack } from '../domain/tahajjudProgress';
 import { verseCounts, type QuranProgressKind } from '../domain/quran';
 import {
   saveReadingJourneyConfiguration,
@@ -133,12 +135,24 @@ export type Action =
       goal?: DailyGoal;
       date: string;
     }
-  | { type: 'khatma/read'; surah: number; ranges: AyahRange[]; now: number }
-  | { type: 'khatma/unread'; surah: number; ranges: AyahRange[]; now: number }
-  | { type: 'khatma/readBetween'; from: AyahPosition; to: AyahPosition; now: number }
-  | { type: 'khatma/clearSurah'; surah: number; now: number }
-  | { type: 'khatma/complete'; now: number }
-  | { type: 'khatma/reset'; now: number }
+  | { type: 'khatma/read'; track: ProgressTrack; surah: number; ranges: AyahRange[]; now: number }
+  | {
+      type: 'khatma/unread';
+      track: ProgressTrack;
+      surah: number;
+      ranges: AyahRange[];
+      now: number;
+    }
+  | {
+      type: 'khatma/readBetween';
+      track: ProgressTrack;
+      from: AyahPosition;
+      to: AyahPosition;
+      now: number;
+    }
+  | { type: 'khatma/clearSurah'; track: ProgressTrack; surah: number; now: number }
+  | { type: 'khatma/complete'; track: ProgressTrack; now: number }
+  | { type: 'khatma/reset'; track: ProgressTrack; now: number }
   | { type: 'focus/finish'; id: string; seconds: number; now: number }
   | { type: 'history/delete'; id: string }
   | { type: 'history/clear' }
@@ -279,6 +293,17 @@ function completePlan(
     contentType: plan.type,
   };
   return { ...state, plans, history: [entry, ...state.history] };
+}
+
+/** Khatma and tahajjud share one set of actions but keep separate progress. */
+function updateTrack(
+  state: AppState,
+  track: ProgressTrack,
+  update: (progress: KhatmaProgress) => KhatmaProgress,
+): AppState {
+  return track === 'tahajjud'
+    ? { ...state, tahajjudProgress: update(state.tahajjudProgress) }
+    : { ...state, khatmaProgress: update(state.khatmaProgress) };
 }
 
 export function appReducer(state: AppState, action: Action): AppState {
@@ -560,39 +585,23 @@ export function appReducer(state: AppState, action: Action): AppState {
     case 'readingJourney/save':
       return saveReadingJourneyConfiguration(state, action.journey, action.goal, action.date);
     case 'khatma/read':
-      return {
-        ...state,
-        khatmaProgress: markAyahsRead(
-          state.khatmaProgress,
-          action.surah,
-          action.ranges,
-          action.now,
-        ),
-      };
+      return updateTrack(state, action.track, (p) =>
+        markAyahsRead(p, action.surah, action.ranges, action.now),
+      );
     case 'khatma/unread':
-      return {
-        ...state,
-        khatmaProgress: markAyahsUnread(
-          state.khatmaProgress,
-          action.surah,
-          action.ranges,
-          action.now,
-        ),
-      };
+      return updateTrack(state, action.track, (p) =>
+        markAyahsUnread(p, action.surah, action.ranges, action.now),
+      );
     case 'khatma/readBetween':
-      return {
-        ...state,
-        khatmaProgress: markReadBetween(state.khatmaProgress, action.from, action.to, action.now),
-      };
+      return updateTrack(state, action.track, (p) =>
+        markReadBetween(p, action.from, action.to, action.now),
+      );
     case 'khatma/clearSurah':
-      return {
-        ...state,
-        khatmaProgress: clearSurah(state.khatmaProgress, action.surah, action.now),
-      };
+      return updateTrack(state, action.track, (p) => clearSurah(p, action.surah, action.now));
     case 'khatma/complete':
-      return { ...state, khatmaProgress: completeKhatma(state.khatmaProgress, action.now) };
+      return updateTrack(state, action.track, (p) => completeKhatma(p, action.now));
     case 'khatma/reset':
-      return { ...state, khatmaProgress: resetKhatma(state.khatmaProgress, action.now) };
+      return updateTrack(state, action.track, (p) => resetKhatma(p, action.now));
     case 'focus/finish':
       return state.focusSessions.some((s) => s.id === action.id)
         ? state

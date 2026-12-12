@@ -2,6 +2,7 @@ import { initialState, type AppState } from '../models';
 import { legacyChecklistToState, type LegacyImportResult } from '../../migration/legacyRoom';
 import { decodeState } from './decodeState';
 import { importedPresentation } from './importedPresentation';
+import { progressFromChecklist } from '../../domain/tahajjudProgress';
 
 export const stateStorageKey = 'wirdna:state:v1';
 export const legacyMigrationKey = 'wirdna:migration:android-room-v1:complete';
@@ -29,6 +30,22 @@ async function finishLegacyMigration(
   );
 }
 
+/**
+ * Tahajjud used to be a separate checklist sidecar. While the reader has not
+ * touched the new tahajjud tracker, show that checklist in it; the sidecar
+ * itself is left untouched so nothing can be lost.
+ */
+async function adoptChecklist(storage: Storage, state: AppState): Promise<AppState> {
+  if (state.tahajjudProgress.updatedAt !== 0) return state;
+  try {
+    const raw = await storage.getItem(checklistKey);
+    const progress = raw === null ? null : progressFromChecklist(JSON.parse(raw), Date.now());
+    return progress ? { ...state, tahajjudProgress: progress } : state;
+  } catch {
+    return state;
+  }
+}
+
 /** Hydrate before mounting the writable store. Failures leave the original snapshot intact. */
 export async function hydrateState(
   storage: Storage,
@@ -41,7 +58,7 @@ export async function hydrateState(
     const state = decodeState(raw);
     if (state.legacyAndroid && !(await storage.getItem(legacyMigrationKey)))
       await finishLegacyMigration(storage, state);
-    return state;
+    return adoptChecklist(storage, state);
   }
 
   const migration = await importLegacy(initialState);
@@ -59,7 +76,7 @@ export async function hydrateState(
     // Retry after an interrupted write resumes from this snapshot, never from Room.
     await storage.setItem(stateStorageKey, JSON.stringify(state));
     await finishLegacyMigration(storage, state, migration.sourceVersion ?? 0);
-    return state;
+    return adoptChecklist(storage, state);
   }
   return migration.state;
 }

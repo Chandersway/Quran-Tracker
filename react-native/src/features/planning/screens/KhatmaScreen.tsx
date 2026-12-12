@@ -11,6 +11,7 @@ import {
   type AyahRange,
   type SurahCompletion,
 } from '../../../domain/khatmaProgress';
+import type { ProgressTrack } from '../../../domain/tahajjudProgress';
 import { useAppNavigation } from '../../../app/navigation/types';
 import { useI18n } from '../../../i18n';
 import { Button, Card, Field, Icon, Notice, Screen, Sheet, T, s } from '../../../shared/components';
@@ -22,17 +23,29 @@ import { khatmaCopy, type KhatmaCopyKey } from '../model/khatmaCopy';
 
 type Filter = 'complete' | 'notStarted' | 'started';
 
-/** Completion page fed by manually entered reading (no microphone tracking). */
 export function KhatmaScreen() {
+  return <ProgressTrackerScreen track="khatma" />;
+}
+
+/** Tahajjud is followed exactly like the khatma, with its own saved progress. */
+export function TahajjudScreen() {
+  return <ProgressTrackerScreen track="tahajjud" />;
+}
+
+const trackProgress = (state: ReturnType<typeof useAppStore>['state'], track: ProgressTrack) =>
+  track === 'tahajjud' ? state.tahajjudProgress : state.khatmaProgress;
+
+/** Completion page fed by manually entered reading (no microphone tracking). */
+export function ProgressTrackerScreen({ track }: { track: ProgressTrack }) {
   const p = usePalette();
   const nav = useAppNavigation();
   const { state, dispatch } = useAppStore();
   const { locale } = useI18n();
-  const c = (key: KhatmaCopyKey, ...args: string[]) => khatmaCopy(locale, key, ...args);
+  const c = (key: KhatmaCopyKey) => khatmaCopy(locale, key, track);
   const n = (value: number) => value.toLocaleString(locale);
   const name = (surah: number) =>
     locale === 'ar' ? chapterById(surah).nameAr : chapterById(surah).name;
-  const progress = state.khatmaProgress;
+  const progress = trackProgress(state, track);
   const overview = useMemo(() => khatmaOverview(progress), [progress]);
   const surahs = useMemo(
     () => Array.from({ length: 114 }, (_, i) => surahCompletion(progress, i + 1)),
@@ -62,9 +75,16 @@ export function KhatmaScreen() {
   });
   return (
     <Screen reveal={false}>
-      <T bold size={32} style={{ letterSpacing: -0.8, marginBottom: 16 }}>
-        {c('title')}
-      </T>
+      {track === 'khatma' && (
+        <T bold size={32} style={{ letterSpacing: -0.8, marginBottom: 16 }}>
+          {c('title')}
+        </T>
+      )}
+      {c('intro') ? (
+        <T muted style={{ marginBottom: 14 }}>
+          {c('intro')}
+        </T>
+      ) : null}
       <Card style={{ alignItems: 'center', gap: 14, paddingVertical: 24 }}>
         <ProgressRing
           size={170}
@@ -89,7 +109,7 @@ export function KhatmaScreen() {
           <Button
             title={c('finish')}
             icon="award"
-            onPress={() => dispatch({ type: 'khatma/complete', now: Date.now() })}
+            onPress={() => dispatch({ type: 'khatma/complete', track, now: Date.now() })}
           />
         </Card>
       ) : (
@@ -107,7 +127,7 @@ export function KhatmaScreen() {
           </T>
           <Pressable
             accessibilityRole="button"
-            testID="khatma-continue"
+            testID={`${track}-continue`}
             onPress={() =>
               nav.navigate('Mushaf', {
                 surah: overview.continueAt!.surah,
@@ -199,12 +219,12 @@ export function KhatmaScreen() {
         style={{ marginTop: 16 }}
         onPress={() => {
           if (!confirmReset) return setConfirmReset(true);
-          dispatch({ type: 'khatma/reset', now: Date.now() });
+          dispatch({ type: 'khatma/reset', track, now: Date.now() });
           setConfirmReset(false);
         }}
       />
-      <ReadUntilSheet visible={readUntil} onClose={() => setReadUntil(false)} />
-      <SurahSheet surah={editing} onClose={() => setEditing(null)} />
+      <ReadUntilSheet track={track} visible={readUntil} onClose={() => setReadUntil(false)} />
+      <SurahSheet track={track} surah={editing} onClose={() => setEditing(null)} />
     </Screen>
   );
 }
@@ -296,11 +316,19 @@ export function SegmentBar({ ranges, total }: { ranges: readonly AyahRange[]; to
   );
 }
 
-function ReadUntilSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+function ReadUntilSheet({
+  track,
+  visible,
+  onClose,
+}: {
+  track: ProgressTrack;
+  visible: boolean;
+  onClose: () => void;
+}) {
   const { state, dispatch } = useAppStore();
   const { locale } = useI18n();
-  const c = (key: KhatmaCopyKey) => khatmaCopy(locale, key);
-  const from = khatmaOverview(state.khatmaProgress).continueAt ?? { surah: 1, ayah: 1 };
+  const c = (key: KhatmaCopyKey) => khatmaCopy(locale, key, track);
+  const from = khatmaOverview(trackProgress(state, track)).continueAt ?? { surah: 1, ayah: 1 };
   const [surah, setSurah] = useState('');
   const [ayah, setAyah] = useState('');
   const [error, setError] = useState('');
@@ -328,6 +356,7 @@ function ReadUntilSheet({ visible, onClose }: { visible: boolean; onClose: () =>
       return setError(c('beforeStartError'));
     dispatch({
       type: 'khatma/readBetween',
+      track,
       from: { surah: from.surah, ayah: from.ayah },
       to: { surah: surahNumber, ayah: ayahNumber },
       now: Date.now(),
@@ -373,17 +402,25 @@ function ReadUntilSheet({ visible, onClose }: { visible: boolean; onClose: () =>
   );
 }
 
-function SurahSheet({ surah, onClose }: { surah: number | null; onClose: () => void }) {
+function SurahSheet({
+  track,
+  surah,
+  onClose,
+}: {
+  track: ProgressTrack;
+  surah: number | null;
+  onClose: () => void;
+}) {
   const nav = useAppNavigation();
   const { state, dispatch } = useAppStore();
   const { locale } = useI18n();
-  const c = (key: KhatmaCopyKey) => khatmaCopy(locale, key);
+  const c = (key: KhatmaCopyKey) => khatmaCopy(locale, key, track);
   const [until, setUntil] = useState('');
   const [ranges, setRanges] = useState('');
   const [error, setError] = useState('');
   const number = surah ?? 1;
   const total = surahAyahCount(number);
-  const row = surahCompletion(state.khatmaProgress, number);
+  const row = surahCompletion(trackProgress(state, track), number);
   const title =
     surah === null
       ? ''
@@ -396,7 +433,7 @@ function SurahSheet({ surah, onClose }: { surah: number | null; onClose: () => v
   }
   const now = Date.now;
   function apply(type: 'khatma/read' | 'khatma/unread', value: AyahRange[]) {
-    dispatch({ type, surah: number, ranges: value, now: now() });
+    dispatch({ type, track, surah: number, ranges: value, now: now() });
     setError('');
   }
   function saveUntil() {
@@ -486,7 +523,7 @@ function SurahSheet({ surah, onClose }: { surah: number | null; onClose: () => v
           title={c('clearSurah')}
           variant="danger"
           disabled={row.read === 0}
-          onPress={() => dispatch({ type: 'khatma/clearSurah', surah: number, now: now() })}
+          onPress={() => dispatch({ type: 'khatma/clearSurah', track, surah: number, now: now() })}
         />
       </View>
     </Sheet>

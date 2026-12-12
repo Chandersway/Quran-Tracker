@@ -1090,12 +1090,12 @@
       "reactNativeEvidence": [
         {
           "path": "src/state/reducer.ts",
-          "line": 439,
+          "line": 464,
           "symbol": "case 'mushaf/position'"
         },
         {
           "path": "src/state/reducer.ts",
-          "line": 461,
+          "line": 486,
           "symbol": "case 'mushaf/bookmark'"
         },
         {
@@ -1698,14 +1698,14 @@
       ],
       "reactNativeEvidence": [
         {
-          "path": "src/features/practice/screens/ChecklistScreen.tsx",
-          "line": 41,
-          "symbol": "ChecklistScreen"
+          "path": "src/features/planning/screens/KhatmaScreen.tsx",
+          "line": 31,
+          "symbol": "export function TahajjudScreen"
         }
       ],
-      "reactNativeSearchScope": "src/features/practice/screens/ChecklistScreen.tsx",
-      "reactNativeSearchTerm": "ChecklistScreen",
-      "gap": "Partition coverage and independent saved position are present; verify source reset operations, parent/child synchronization and process persistence.",
+      "reactNativeSearchScope": "src/features/planning/screens/KhatmaScreen.tsx",
+      "reactNativeSearchTerm": "export function TahajjudScreen",
+      "gap": "Tahajjud now follows the khatma page: ayahs, ranges and read-up-to per surah, a progress ring, remaining pages, completions and continue reading, saved apart from the khatma. The old partition checklist is adopted into it on load.",
       "dependencies": [],
       "verification": "static source inspection; device behavior requires acceptance checks",
       "acceptanceEvidence": []
