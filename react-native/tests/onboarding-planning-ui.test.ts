@@ -4,6 +4,7 @@ import { componentHarness, elements, loadComponentModule } from './helpers/compo
 import * as onboarding from '../src/domain/onboarding';
 import { addDays } from '../src/domain/journey';
 import { layoutDirection } from '../src/domain/layoutDirection';
+import * as hifzPresentation from '../src/domain/hifzPresentation';
 
 function demo() {
   const harness = componentHarness();
@@ -23,6 +24,7 @@ function demo() {
     '../../../domain/layoutDirection': { layoutDirection },
     '../../../domain/journey': { addDays },
     '../../../domain/onboarding': onboarding,
+    '../../../domain/hifzPresentation': hifzPresentation,
     '../../../shared/theme': { usePalette: () => ({}) },
     '../../../shared/components': {
       ...Object.fromEntries(
@@ -30,6 +32,7 @@ function demo() {
           'Button',
           'Card',
           'Field',
+          'Icon',
           'Notice',
           'ProgressBar',
           'Screen',
@@ -41,12 +44,13 @@ function demo() {
       s: {},
     },
   };
-  const loaded = loadComponentModule<{ PlanningDemo(): unknown }>(
-    new URL('../src/features/onboarding/components/OnboardingFlow.tsx', import.meta.url),
-    modules,
-  );
+  const loaded = loadComponentModule<{
+    PlanningDemo(): unknown;
+    HifzDemo(): unknown;
+    OnboardingGuideCard(props: { step: onboarding.OnboardingStep }): unknown;
+  }>(new URL('../src/features/onboarding/components/OnboardingFlow.tsx', import.meta.url), modules);
   const render = () => harness.render(loaded.PlanningDemo);
-  return { render };
+  return { render, harness, loaded };
 }
 
 test('onboarding planning lets a reader choose an exact hour and minute without creating a real plan', () => {
@@ -94,4 +98,43 @@ test('onboarding exact-time validation rejects invalid values and cancel leaves 
     ),
     /19:00/,
   );
+});
+
+test('onboarding hifz demo colours the card by the chosen score, like the real Hizb and Juz lists', () => {
+  const { harness, loaded } = demo();
+  const render = () => harness.render(loaded.HifzDemo);
+  const card = () =>
+    elements(render(), 'Pressable').find((n) => n.props.testID === 'hifz_demo_card')!;
+  const border = () => (card().props.style as { borderColor?: string }).borderColor;
+  assert.equal(
+    border(),
+    hifzPresentation.hifzScoreColors[7],
+    'the example score 75 is light green',
+  );
+  (card().props.onLongPress as () => void)();
+  (elements(render(), 'Field')[0]!.props.onChangeText as (value: string) => void)('5');
+  (
+    elements(render(), 'Button').find((n) => n.props.title === 'common.save')!.props
+      .onPress as () => void
+  )();
+  assert.equal(border(), hifzPresentation.hifzScoreColors[0], 'a weak score turns red');
+  (card().props.onPress as () => void)();
+  (
+    elements(render(), 'Button').find((n) => n.props.title === 'hifz.clear')!.props
+      .onPress as () => void
+  )();
+  assert.equal(border(), undefined, '0 = not rated has no colour');
+});
+
+test('each onboarding step shows where the feature is and every how-it-works tip', () => {
+  const { harness, loaded } = demo();
+  for (const step of onboarding.onboardingSteps) {
+    const texts = elements(
+      harness.render(() => loaded.OnboardingGuideCard({ step })),
+      'T',
+    ).map((n) => [n.props.children].flat().join(''));
+    const guide = onboarding.onboardingGuide(step);
+    for (const key of ['ui.guide.whereTitle', 'ui.guide.howTitle', guide.where, ...guide.tips])
+      assert.ok(texts.includes(key), `${step}: ${key}`);
+  }
 });

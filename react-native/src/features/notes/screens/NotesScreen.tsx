@@ -220,6 +220,11 @@ export function NotesScreen({ route, navigation }: Props) {
           style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 8 }}
         >
           <IconButton
+            name="help-circle"
+            label={t('ui.guide.help')}
+            onPress={() => navigation.navigate('Guide', { step: 'notes' })}
+          />
+          <IconButton
             name="upload"
             label={library.import}
             disabled={busy || libraryBusy}

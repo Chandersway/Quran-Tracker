@@ -28,6 +28,7 @@ import { GroupsScreen } from '../../features/groups/screens/GroupsScreen';
 import { NotesScreen } from '../../features/notes/screens/NotesScreen';
 import { BookmarksScreen } from '../../features/bookmarks/screens/BookmarksScreen';
 import { OnboardingScreen } from '../../features/onboarding/screens/OnboardingScreen';
+import { GuideScreen } from '../../features/onboarding/screens/GuideScreen';
 import {
   LocalReminderFailureNotice,
   PlanningReminderCoordinator,
@@ -213,6 +214,11 @@ export function AppNavigator() {
                       presentation: 'modal',
                       animation: 'slide_from_bottom',
                     }}
+                  />
+                  <Stack.Screen
+                    name="Guide"
+                    component={GuideScreen}
+                    options={{ headerShown: false, animation: 'slide_from_bottom' }}
                   />
                   <Stack.Screen
                     name="Stats"

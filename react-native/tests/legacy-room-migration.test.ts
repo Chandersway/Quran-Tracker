@@ -178,7 +178,7 @@ test('explicit legacy onboarding stage overrides existing rows and restores the 
       onboarding_intro_step_v1: 'unknown',
     },
   });
-  assert.equal(unknown.preferences.onboardingStep, 'reading');
+  assert.equal(unknown.preferences.onboardingStep, 'overview');
 });
 
 test('Room rows map without losing note scope/format, source IDs, history metadata, plans or goal snapshots', () => {

@@ -2,6 +2,7 @@ import { useNavigation, type NavigatorScreenParams } from '@react-navigation/nat
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { QuranNoteTarget } from '../../domain/quran';
 import type { MushafReadingContext, ReadingContext } from '../../domain/readingContext';
+import type { OnboardingStep } from '../../domain/onboarding';
 
 export type RootStack = {
   Main:
@@ -58,5 +59,6 @@ export type RootStack = {
   BookReader: { bookId: string; title: string };
   Checklist: undefined;
   Player: undefined;
+  Guide: { step?: OnboardingStep } | undefined;
 };
 export const useAppNavigation = () => useNavigation<NativeStackNavigationProp<RootStack>>();

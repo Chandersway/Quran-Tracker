@@ -20,6 +20,7 @@ import {
 } from '../src/domain/layoutDirection';
 import * as typography from '../src/domain/readerTypography';
 import * as onboarding from '../src/domain/onboarding';
+import * as hifzPresentation from '../src/domain/hifzPresentation';
 import { localDate } from '../src/domain/localDate';
 import { addDays } from '../src/domain/journey';
 
@@ -160,6 +161,7 @@ test('replaying all onboarding pages stays isolated from persisted progress and 
     '../../../shared/components': { ...sharedComponents, s: { row: {} } },
     '../../../shared/theme': { usePalette: () => light },
     '../../../domain/onboarding': onboarding,
+    '../../../domain/hifzPresentation': hifzPresentation,
   });
   const render = () =>
     harness.render(() =>
@@ -174,7 +176,7 @@ test('replaying all onboarding pages stays isolated from persisted progress and 
     const tree = render();
     assert.ok(
       elements(tree, 'T').some((node) =>
-        (node.props.children as unknown[]).includes(`onboarding.${step}.title`),
+        (node.props.children as unknown[]).includes(onboarding.onboardingGuide(step).title),
       ),
     );
     press(
@@ -182,7 +184,7 @@ test('replaying all onboarding pages stays isolated from persisted progress and 
         tree,
         'Button',
         'title',
-        step === 'groups' ? 'onboarding.start' : 'onboarding.next',
+        step === onboarding.onboardingSteps.at(-1) ? 'onboarding.start' : 'onboarding.next',
       ),
     );
   }

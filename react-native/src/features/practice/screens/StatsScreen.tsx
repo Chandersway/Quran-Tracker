@@ -33,6 +33,7 @@ type StatsTab = 'reading' | 'hifz' | 'groups';
 
 export function StatsScreen() {
   const p = usePalette();
+  const nav = useAppNavigation();
   const { state, dispatch } = useAppStore();
   const { t, locale } = useI18n();
   const [tab, setTab] = useState<StatsTab>('reading');
@@ -81,6 +82,14 @@ export function StatsScreen() {
             {t('ui.stats.title')}
           </T>
           <T muted>{t('ui.stats.subtitle')}</T>
+          <Button
+            title={t('ui.guide.help')}
+            icon="help-circle"
+            variant="quiet"
+            onPress={() => nav.navigate('Guide', { step: 'statistics' })}
+            style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}
+            testID="stats-help"
+          />
         </StatisticsSurface>
         <View style={styles.kpis}>
           <KpiTile value={number(overview.streak)} label={t('agenda.stats.currentStreak')} />

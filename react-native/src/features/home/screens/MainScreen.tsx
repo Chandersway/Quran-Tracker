@@ -59,6 +59,11 @@ export function MainScreen() {
           </T>
         </View>
         <IconButton
+          name="help-circle"
+          label={t('ui.guide.open')}
+          onPress={() => nav.navigate('Guide')}
+        />
+        <IconButton
           name="sliders"
           label={t('settings.title')}
           onPress={() => nav.navigate('Settings')}

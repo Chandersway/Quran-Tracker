@@ -1130,6 +1130,468 @@
       "nl": "Elke balk is één maand; het label is de eerste letter van de maand.",
       "ar": "كل عمود يمثل شهرًا؛ الرقم هو رقم الشهر (١ = يناير، ١٢ = ديسمبر).",
       "reason": "Dedicated statistics page"
+    },
+    "ui.guide.whereTitle": {
+      "en": "Where to find it",
+      "nl": "Waar vind je het?",
+      "ar": "أين تجده؟",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.howTitle": {
+      "en": "How it works",
+      "nl": "Zo werkt het",
+      "ar": "كيف يعمل",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.open": {
+      "en": "How the app works",
+      "nl": "Uitleg van de app",
+      "ar": "شرح التطبيق",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.help": {
+      "en": "How does this work?",
+      "nl": "Hoe werkt dit?",
+      "ar": "كيف يعمل هذا؟",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.overview.title": {
+      "en": "How the app is organised",
+      "nl": "Zo is de app opgebouwd",
+      "ar": "هكذا يُنظَّم التطبيق",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.overview.description": {
+      "en": "Quran Tracker keeps track of what you read and what you know by heart. In a few short steps you will see where everything is, so you miss nothing.",
+      "nl": "Quran Tracker houdt bij wat je leest en wat je uit je hoofd kent. In een paar korte stappen zie je waar alles zit, zodat je niets mist.",
+      "ar": "يتابع Quran Tracker ما تقرؤه وما تحفظه. في خطوات قصيرة سترى مكان كل شيء حتى لا يفوتك شيء.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.overview.where": {
+      "en": "The navigation bar is at the bottom. Surah, Hizb and Juz are always there, together with up to three pages of your choice (Home and Groups by default) and More.",
+      "nl": "Onderaan staat de navigatiebalk. Soera, Hizb en Juz staan er altijd, samen met maximaal drie pagina’s naar keuze (standaard Home en Groepen) en Meer.",
+      "ar": "شريط التنقل في الأسفل. السور والأحزاب والأجزاء موجودة دائمًا، مع ما يصل إلى ثلاث صفحات من اختيارك (الرئيسية والمجموعات افتراضيًا) وزر المزيد.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.overview.tip1": {
+      "en": "Home shows your day: your statistics, quick check-in, daily goal, continue reading, your Hizb overview and your planning.",
+      "nl": "Home toont je dag: je statistieken, snelle check-in, dagelijks doel, verder lezen, je Hizb-overzicht en je planning.",
+      "ar": "تعرض الرئيسية يومك: إحصاءاتك، والتسجيل السريع، والهدف اليومي، ومتابعة القراءة، ونظرة الأحزاب، وخطتك.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.overview.tip2": {
+      "en": "More holds every other page: Mushaf, Notes, Agenda, Focus, Bookmarks, Mushaf library, Lexicon, Study sources, Books, Mutashābihāt, Settings and Account.",
+      "nl": "Via Meer vind je alle andere pagina’s: Mushaf, Notities, Agenda, Focus, Bladwijzers, Mushafbibliotheek, Lexicon, Studiebronnen, Boeken, Mutashābihāt, Instellingen en Account.",
+      "ar": "يضم زر المزيد باقي الصفحات: المصحف، والملاحظات، والجدول، والتركيز، والعلامات المرجعية، ومكتبة المصاحف، والمعجم، ومصادر الدراسة، والكتب، والمتشابهات، والإعدادات، والحساب.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.overview.tip3": {
+      "en": "You can always find this guide again with the question mark at the top of Home, via More → How the app works, or via Settings → Replay welcome guide.",
+      "nl": "Deze uitleg vind je altijd terug via het vraagteken rechtsboven op Home, via Meer → Uitleg van de app of via Instellingen → Introductie opnieuw afspelen.",
+      "ar": "يمكنك دائمًا العودة إلى هذا الشرح عبر علامة الاستفهام أعلى الرئيسية، أو المزيد ← شرح التطبيق، أو الإعدادات ← إعادة دليل الترحيب.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.reading.where": {
+      "en": "Tap Surah, Hizb or Juz in the navigation bar. Home also has Quick check-in.",
+      "nl": "Tik in de navigatiebalk op Soera, Hizb of Juz. Op Home vind je ook Snelle check-in.",
+      "ar": "اضغط على السور أو الأحزاب أو الأجزاء في شريط التنقل. وفي الرئيسية تجد أيضًا التسجيل السريع.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.reading.tip1": {
+      "en": "Tap the name of a surah, hizb or juz to open that passage straight in the mushaf.",
+      "nl": "Tik op de naam van een soera, hizb of juz om die passage direct in de mushaf te openen.",
+      "ar": "اضغط على اسم السورة أو الحزب أو الجزء لفتح المقطع مباشرة في المصحف.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.reading.tip2": {
+      "en": "In Hizb or Juz, tap the circle in front of a row to select it; you can pick several. Mark saves them all as read at once, Remove takes the mark away.",
+      "nl": "Tik in Hizb of Juz op het rondje vóór een regel om hem te selecteren; je kunt er meerdere kiezen. Met Markeren sla je ze in één keer op als gelezen, met Verwijderen haal je de markering weg.",
+      "ar": "في الأحزاب أو الأجزاء اضغط على الدائرة أمام الصف لتحديده، ويمكنك اختيار أكثر من صف. زر التعليم يسجلها كلها مقروءة دفعة واحدة، وزر الإزالة يحذف التعليم.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.reading.tip3": {
+      "en": "Under each hizb you see its opening ayah, buttons to open a single rubʿ, and four boxes (¼, ½, ¾, 1) showing how often you read each rubʿ. Tap a box to mark that rubʿ.",
+      "nl": "Onder elke hizb zie je de openingsaya, knoppen om één rubʿ direct te openen en vier vakjes (¼, ½, ¾, 1) met hoe vaak je elke rubʿ las. Tik op een vakje om die rubʿ te markeren.",
+      "ar": "تحت كل حزب ترى آية بدايته، وأزرارًا لفتح ربع واحد مباشرة، وأربعة مربعات (¼، ½، ¾، 1) تبين كم مرة قرأت كل ربع. اضغط على مربع لتسجيل ذلك الربع.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.reading.tip4": {
+      "en": "A juz shows how many rubʿ you have read. The check mark on the right marks the whole juz, also when you read it again. Mark a surah by pressing and holding it.",
+      "nl": "Bij een juz zie je hoeveel rubʿ al gelezen zijn. Met het vinkje rechts markeer je de hele juz, ook als je hem opnieuw leest. Een soera markeer je door hem lang ingedrukt te houden.",
+      "ar": "يبين كل جزء عدد الأرباع المقروءة. علامة الصح على اليمين تسجل الجزء كاملًا، حتى عند قراءته مرة أخرى. وتسجّل السورة بالضغط المطوّل عليها.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.reading.tip5": {
+      "en": "Reading again always counts: each entry raises the counter (for example Read 3 times) and appears in your statistics.",
+      "nl": "Opnieuw lezen telt altijd mee: elke registratie verhoogt de teller (bijvoorbeeld 3x gelezen) en komt in je statistieken.",
+      "ar": "القراءة المتكررة تُحتسب دائمًا: كل تسجيل يرفع العداد (مثلًا قرئت 3 مرات) ويظهر في إحصاءاتك.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.hifz.where": {
+      "en": "In Hizb and Juz: press and hold a row, or tap the chart icon on the right. In Surah: press and hold a surah.",
+      "nl": "In Hizb en Juz: houd een regel lang ingedrukt of tik op het grafiekicoon rechts. In Soera: houd een soera lang ingedrukt.",
+      "ar": "في الأحزاب والأجزاء: اضغط مطولًا على الصف أو اضغط أيقونة الرسم البياني على اليمين. في السور: اضغط مطولًا على السورة.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.hifz.tip1": {
+      "en": "Give a score from 0 to 100 with the slider, the quick buttons (0, 25, 50, 75, 100) or by typing the number, then tap Save.",
+      "nl": "Geef een cijfer van 0 tot 100 met de schuifregelaar, met de snelknoppen (0, 25, 50, 75, 100) of door het getal te typen, en tik op Opslaan.",
+      "ar": "أعطِ درجة من 0 إلى 100 بالمنزلق أو بالأزرار السريعة (0، 25، 50، 75، 100) أو بكتابة الرقم، ثم اضغط حفظ.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.hifz.tip2": {
+      "en": "The row is coloured straight away: red is weak (1–10), through orange and yellow to green for strong (91–100). Every 10 points has its own shade.",
+      "nl": "De regel krijgt meteen een kleur: rood is zwak (1–10), via oranje en geel naar groen voor sterk (91–100). Elke 10 punten heeft een eigen tint.",
+      "ar": "يتلوّن الصف فورًا: الأحمر ضعيف (1–10)، ثم البرتقالي والأصفر حتى الأخضر للقوي (91–100). لكل 10 درجات لون خاص.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.hifz.tip3": {
+      "en": "0 means not rated: no colour, and it does not count in your statistics. Clear score sets it back to 0.",
+      "nl": "0 betekent niet beoordeeld: geen kleur en het telt niet mee in je statistieken. Met Score wissen zet je hem terug op 0.",
+      "ar": "الصفر يعني غير مقيَّم: بلا لون ولا يُحتسب في الإحصاءات. زر مسح الدرجة يعيدها إلى الصفر.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.hifz.tip4": {
+      "en": "Hizb, juz and surah each keep their own score. Your reading marks stay as they are.",
+      "nl": "Hizb, juz en soera hebben ieder een eigen score. Je leesmarkeringen blijven gewoon staan.",
+      "ar": "لكل حزب وجزء وسورة درجة مستقلة، وتبقى علامات القراءة كما هي.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.hifz.tip5": {
+      "en": "You see the colours in the lists and in your overview on Home. Prefer none? Turn them off in Settings → Appearance → Hifz score colors; your scores are kept.",
+      "nl": "De kleuren zie je in de lijsten en in je overzicht op Home. Liever zonder? Zet ze uit in Instellingen → Weergave → Kleuren voor hifz-scores; je scores blijven bewaard.",
+      "ar": "ترى الألوان في القوائم وفي نظرتك العامة في الرئيسية. لا تريدها؟ أوقفها من الإعدادات ← المظهر ← ألوان درجات الحفظ، وتبقى درجاتك محفوظة.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.hifz.tip6": {
+      "en": "Your average (hifz mastery) and which hizb are due for review are in Statistics → Hifz.",
+      "nl": "Je gemiddelde (hifdh-beheersing) en welke hizb toe zijn aan herhaling vind je bij Statistieken → Hifdh.",
+      "ar": "تجد متوسطك (إتقان الحفظ) والأحزاب التي حان وقت مراجعتها في الإحصاءات ← الحفظ.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.hifz.legend": {
+      "en": "Colour per score",
+      "nl": "Kleur per score",
+      "ar": "اللون حسب الدرجة",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.hifz.low": {
+      "en": "weak",
+      "nl": "zwak",
+      "ar": "ضعيف",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.hifz.high": {
+      "en": "strong",
+      "nl": "sterk",
+      "ar": "قوي",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.mushaf.title": {
+      "en": "Read in the mushaf",
+      "nl": "Lees in de mushaf",
+      "ar": "اقرأ في المصحف",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.mushaf.description": {
+      "en": "Open any surah, hizb, juz or rubʿ in the mushaf you prefer: Hafs, Warsh or Muhammadi, as a printed page or as text.",
+      "nl": "Open elke soera, hizb, juz of rubʿ in de mushaf van jouw keuze: Hafs, Warsh of Muhammadi, als gedrukte pagina of als tekst.",
+      "ar": "افتح أي سورة أو حزب أو جزء أو ربع في المصحف الذي تختاره: حفص أو ورش أو المحمدي، كصفحة مطبوعة أو كنص.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.mushaf.where": {
+      "en": "Tap a part in Surah, Hizb or Juz, or choose Mushaf under More. Pick the edition in Settings → Reading → Mushaf edition.",
+      "nl": "Tik op een onderdeel in Soera, Hizb of Juz, of kies Mushaf via Meer. De editie kies je in Instellingen → Lezen → Mushaf-editie.",
+      "ar": "اضغط على جزء في السور أو الأحزاب أو الأجزاء، أو اختر المصحف من المزيد. اختر النسخة من الإعدادات ← القراءة ← نسخة المصحف.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.mushaf.tip1": {
+      "en": "The mushaf opens full screen. Tap the shrink icon or use Back for the regular controls, where you switch between Browse and Select.",
+      "nl": "De mushaf opent schermvullend. Tik op het verkleinicoon of gebruik Terug voor de gewone bediening; daar wissel je tussen Bladeren en Selecteren.",
+      "ar": "يفتح المصحف بملء الشاشة. اضغط أيقونة التصغير أو زر الرجوع للوصول إلى أدوات التحكم العادية، وفيها تنتقل بين التصفح والتحديد.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.mushaf.tip2": {
+      "en": "In Select, tap an ayah for actions: Play, Repeat, Bookmark, Note, Copy, Share, Words, Iʿrāb and Asbāb an-nuzūl.",
+      "nl": "Tik in Selecteren op een aya voor acties: Afspelen, Herhaal, Bladwijzer, Notitie, Kopieer, Delen, Woorden, Iʿrāb en Asbāb an-nuzūl.",
+      "ar": "في وضع التحديد اضغط على آية لتظهر الإجراءات: تشغيل، تكرار، علامة مرجعية، ملاحظة، نسخ، مشاركة، الكلمات، الإعراب، وأسباب النزول.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.mushaf.tip3": {
+      "en": "The check mark at the bottom saves the page as read. Tap it again to remove that reading mark.",
+      "nl": "Met het vinkje onderaan sla je de pagina op als gelezen. Tik nog eens om die leesmarkering te verwijderen.",
+      "ar": "علامة الصح في الأسفل تسجل الصفحة مقروءة. اضغطها مرة أخرى لإزالة علامة القراءة.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.mushaf.tip4": {
+      "en": "Download extra mushafs and PDF editions in More → Mushaf library.",
+      "nl": "Extra mushafs en PDF-uitgaven download je in Meer → Mushafbibliotheek.",
+      "ar": "نزّل مصاحف إضافية وإصدارات PDF من المزيد ← مكتبة المصاحف.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.mushaf.tip5": {
+      "en": "Your bookmarks are in More → Bookmarks, and Home lets you continue where you left off.",
+      "nl": "Je bladwijzers staan in Meer → Bladwijzers, en op Home ga je verder waar je gebleven was.",
+      "ar": "علاماتك المرجعية في المزيد ← العلامات المرجعية، ومن الرئيسية تتابع من حيث توقفت.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.audio.title": {
+      "en": "Listen and repeat",
+      "nl": "Luisteren en herhalen",
+      "ar": "الاستماع والتكرار",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.audio.description": {
+      "en": "Let a reciter read aloud and repeat a passage as often as you like. Helpful when memorising.",
+      "nl": "Laat een reciteur voorlezen en herhaal een stuk zo vaak als je wilt. Handig bij het memoriseren.",
+      "ar": "استمع إلى قارئ وكرر المقطع كما تشاء. مفيد عند الحفظ.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.audio.where": {
+      "en": "Tap the play button in the reader, or choose Repeat on an ayah. The mini player at the bottom opens the full player.",
+      "nl": "Tik in de lezer op de afspeelknop, of kies Herhaal bij een aya. De mini-speler onderaan opent de volledige speler.",
+      "ar": "اضغط زر التشغيل في القارئ، أو اختر تكرار عند آية. المشغّل المصغّر في الأسفل يفتح المشغّل الكامل.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.audio.tip1": {
+      "en": "In Read and repeat you choose ayahs (from – through) or pages (1–604), the number of repetitions or Continuous, the playback speed and the reciter.",
+      "nl": "Bij Lezen en herhalen kies je ayat (van – tot en met) of pagina’s (1–604), het aantal herhalingen of Doorlopend, de afspeelsnelheid en de reciteur.",
+      "ar": "في القراءة والتكرار تختار الآيات (من – إلى) أو الصفحات (1–604)، وعدد مرات التكرار أو التكرار المستمر، وسرعة التشغيل، والقارئ.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.audio.tip2": {
+      "en": "The player shows which ayah you hear, the riwaya and the repetition. You can pause, resume and jump with the time bar.",
+      "nl": "De speler toont welke aya je hoort, de riwaya en de herhaling. Je kunt pauzeren, hervatten en met de tijdbalk verspringen.",
+      "ar": "يعرض المشغّل الآية التي تسمعها والرواية والتكرار. يمكنك الإيقاف المؤقت والاستئناف والتنقل بشريط الوقت.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.audio.tip3": {
+      "en": "Find a reciter, filter by riwaya and set playback in More → Audio and reciter or in Settings → Audio settings.",
+      "nl": "Een reciteur zoeken, filteren op riwaya en je afspeelinstellingen vind je in Meer → Audio en reciteur of in Instellingen → Audio-instellingen.",
+      "ar": "ابحث عن قارئ وصفِّ حسب الرواية واضبط التشغيل من المزيد ← الصوت والقارئ أو من الإعدادات ← إعدادات الصوت.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.notes.title": {
+      "en": "Notes on every part",
+      "nl": "Notities bij elk onderdeel",
+      "ar": "ملاحظات على كل جزء",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.notes.description": {
+      "en": "Write reflections, tafsir notes or questions on an ayah, surah, hizb, juz or rubʿ, and take them with you to another device.",
+      "nl": "Schrijf reflecties, tafsir-aantekeningen of vragen bij een aya, soera, hizb, juz of rubʿ, en neem ze mee naar een ander toestel.",
+      "ar": "اكتب تأملات أو فوائد تفسير أو أسئلة على آية أو سورة أو حزب أو جزء أو ربع، وانقلها معك إلى جهاز آخر.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.notes.where": {
+      "en": "More → Notes, or tap the note icon next to a surah, hizb, juz or rubʿ. On an ayah, choose Note.",
+      "nl": "Meer → Notities, of tik op het notitie-icoon naast een soera, hizb, juz of rubʿ. Bij een aya kies je Notitie.",
+      "ar": "المزيد ← الملاحظات، أو اضغط أيقونة الملاحظة بجانب السورة أو الحزب أو الجزء أو الربع. وعند الآية اختر ملاحظة.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.notes.tip1": {
+      "en": "Tap New note. Add a title and/or text, link the note to a part and add labels such as Tafsir, Dua or Tajweed.",
+      "nl": "Tik op Nieuwe notitie. Geef een titel en/of tekst, koppel de notitie aan een onderdeel en voeg labels toe zoals Tafsir, Dua of Tajweed.",
+      "ar": "اضغط ملاحظة جديدة. أضف عنوانًا و/أو نصًا، واربط الملاحظة بجزء، وأضف وسومًا مثل تفسير أو دعاء أو تجويد.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.notes.tip2": {
+      "en": "Organise with folders, pin important notes and search by title, text, labels or folder. Filters narrow it down further.",
+      "nl": "Orden met mappen, zet belangrijke notities vast en zoek op titel, tekst, labels of map. Met Filters verfijn je verder.",
+      "ar": "نظّم بالمجلدات، وثبّت الملاحظات المهمة، وابحث بالعنوان أو النص أو الوسوم أو المجلد. وتضيّق عوامل التصفية النتائج أكثر.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.notes.tip3": {
+      "en": "Export: tap the download icon (arrow down) at the top. You get a JSON file (quran_tracker_notes_export_date.json) that you can save or share.",
+      "nl": "Exporteren: tik bovenaan op het download-icoon (pijl omlaag). Je krijgt een JSON-bestand (quran_tracker_notes_export_datum.json) dat je kunt bewaren of delen.",
+      "ar": "التصدير: اضغط أيقونة التنزيل (سهم للأسفل) في الأعلى. تحصل على ملف JSON (quran_tracker_notes_export_التاريخ.json) يمكنك حفظه أو مشاركته.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.notes.tip4": {
+      "en": "Import: tap the upload icon (arrow up) and choose a previously exported JSON file. Existing notes stay; identical notes are skipped.",
+      "nl": "Importeren: tik op het upload-icoon (pijl omhoog) en kies een eerder geëxporteerd JSON-bestand. Bestaande notities blijven staan; identieke notities worden overgeslagen.",
+      "ar": "الاستيراد: اضغط أيقونة الرفع (سهم للأعلى) واختر ملف JSON صدّرته سابقًا. تبقى الملاحظات الموجودة، وتُتخطى الملاحظات المتطابقة.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.notes.tip5": {
+      "en": "That is how you move your notes to a new phone or share them with someone else.",
+      "nl": "Zo zet je je notities over naar een nieuwe telefoon of deel je ze met iemand anders.",
+      "ar": "بهذه الطريقة تنقل ملاحظاتك إلى هاتف جديد أو تشاركها مع غيرك.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.notes.import": {
+      "en": "Import",
+      "nl": "Importeren",
+      "ar": "استيراد",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.notes.export": {
+      "en": "Export",
+      "nl": "Exporteren",
+      "ar": "تصدير",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.statistics.where": {
+      "en": "On Home, tap the Your statistics card, or tap the chart icon at the top of Hizb and Juz.",
+      "nl": "Tik op Home op de kaart Jouw statistieken, of op het grafiekicoon rechtsboven bij Hizb en Juz.",
+      "ar": "في الرئيسية اضغط بطاقة إحصاءاتك، أو أيقونة الرسم البياني أعلى صفحتي الأحزاب والأجزاء.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.statistics.tip1": {
+      "en": "At the top: your current streak, longest streak, active days and pages read.",
+      "nl": "Bovenaan: je huidige streak, langste streak, aantal dagen actief en pagina’s gelezen.",
+      "ar": "في الأعلى: سلسلتك الحالية، وأطول سلسلة، وأيام النشاط، والصفحات المقروءة.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.statistics.tip2": {
+      "en": "Reading tab: your Hizb overview per period, the reading calendar, pages per day/week/month, how often you met your daily goal (30 days), the khatma forecast and the hizb grid.",
+      "nl": "Tab Lezen: je Hizb-overzicht per periode, de leeskalender, pagina’s per dag/week/maand, hoe vaak je je dagdoel haalde (30 dagen), de khatma-voorspelling en het hizb-raster.",
+      "ar": "تبويب القراءة: نظرة الأحزاب لكل فترة، وتقويم القراءة، والصفحات يوميًا/أسبوعيًا/شهريًا، وعدد مرات تحقيق الهدف اليومي (30 يومًا)، وتوقع الختمة، وشبكة الأحزاب.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.statistics.tip3": {
+      "en": "Below it the progress overview: distribution per part, most read hizb/rubʿ and surahs, points, activity of the last 7 days, total reading time and recent history.",
+      "nl": "Daaronder het voortgangsoverzicht: verdeling per onderdeel, meest gelezen hizb/rubʿ en soera’s, punten, activiteit van de afgelopen 7 dagen, totale leestijd en recente geschiedenis.",
+      "ar": "وتحتها نظرة التقدم: التوزيع حسب الجزء، والأحزاب/الأرباع والسور الأكثر قراءة، والنقاط، ونشاط آخر 7 أيام، وإجمالي وقت القراءة، والسجل الأخير.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.statistics.tip4": {
+      "en": "Hifz tab: your hifz mastery (average of your rated scores), the grid with your scores and which hizb are due for review. Groups tab: your share, your rank and the group goal for each group.",
+      "nl": "Tab Hifdh: je hifdh-beheersing (gemiddelde van je beoordeelde scores), het raster met je scores en welke hizb toe zijn aan herhaling. Tab Groepen: je aandeel, je plek en het groepsdoel per groep.",
+      "ar": "تبويب الحفظ: إتقان الحفظ (متوسط درجاتك المقيَّمة)، وشبكة درجاتك، والأحزاب التي حان وقت مراجعتها. تبويب المجموعات: حصتك وترتيبك وهدف كل مجموعة.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.statistics.tip5": {
+      "en": "Export to Excel (at the bottom): an .xlsx file with four sheets: Overview (all key figures and focus time), History (every entry with date and time), Per day (pages and ayahs per day) and Hizb (rubʿ read, times read, memorised and hifz score).",
+      "nl": "Exporteren naar Excel (onderaan): een .xlsx-bestand met vier bladen: Overzicht (alle kerncijfers en focustijd), Geschiedenis (elke registratie met datum en tijd), Per dag (pagina’s en ayat per dag) en Hizb (gelezen rubʿ, keer gelezen, gememoriseerd en hifdh-score).",
+      "ar": "التصدير إلى Excel (في الأسفل): ملف xlsx بأربع أوراق: نظرة عامة (كل الأرقام الأساسية ووقت التركيز)، والسجل (كل تسجيل بتاريخه ووقته)، ويوميًا (الصفحات والآيات لكل يوم)، والأحزاب (الأرباع المقروءة، ومرات القراءة، والحفظ، ودرجة الحفظ).",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.statistics.tip6": {
+      "en": "Delete statistics only clears your reading history, read marks and focus time on this device. Hifz scores, notes and planning stay.",
+      "nl": "Statistieken verwijderen wist alleen je leesgeschiedenis, gelezen-markeringen en focustijd op dit toestel. Hifdh-scores, notities en planning blijven staan.",
+      "ar": "حذف الإحصاءات يمسح فقط سجل القراءة وعلامات القراءة ووقت التركيز على هذا الجهاز. تبقى درجات الحفظ والملاحظات والخطة.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.planning.where": {
+      "en": "Agenda under More (or in your navigation bar). Home shows what is planned for today.",
+      "nl": "Agenda via Meer (of in je navigatiebalk). Op Home zie je wat er vandaag gepland staat.",
+      "ar": "الجدول من المزيد (أو في شريط التنقل). وتعرض الرئيسية ما هو مخطط لليوم.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.planning.tip1": {
+      "en": "Plan a reading goal, hifz or revision on a day. Choose a juz, hizb, surah or a range of rubʿ and optionally set a reminder at a time you choose.",
+      "nl": "Plan een leesdoel, hifdh of herhaling op een dag. Kies een juz, hizb, soera of een reeks rubʿ en stel eventueel een herinnering in op een tijd naar keuze.",
+      "ar": "خطط لهدف قراءة أو حفظ أو مراجعة في يوم ما. اختر جزءًا أو حزبًا أو سورة أو مجموعة أرباع، واضبط تذكيرًا في وقت تختاره إن شئت.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.planning.tip2": {
+      "en": "Create khatma plan spreads Juz 1–30 automatically over the days you choose.",
+      "nl": "Khatma-plan maken verdeelt Juz 1–30 automatisch over de dagen die je kiest.",
+      "ar": "إنشاء خطة ختمة يوزّع الأجزاء 1–30 تلقائيًا على الأيام التي تختارها.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.planning.tip3": {
+      "en": "Tick an item off as completed, or tap Start reading to begin straight in the mushaf.",
+      "nl": "Vink een item af als voltooid, of tik op Start lezen om direct in de mushaf te beginnen.",
+      "ar": "علّم العنصر كمكتمل، أو اضغط ابدأ القراءة لتبدأ مباشرة في المصحف.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.planning.tip4": {
+      "en": "Set your daily goal via Home → Daily goal. Manage reminders and quiet hours in Settings → Notifications and quiet hours.",
+      "nl": "Je dagelijks doel stel je in via Home → Dagelijks doel. Herinneringen en stille uren beheer je in Instellingen → Meldingen en stille uren.",
+      "ar": "اضبط هدفك اليومي من الرئيسية ← الهدف اليومي. وأدر التذكيرات وساعات الهدوء من الإعدادات ← الإشعارات وساعات الهدوء.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.pomodoro.where": {
+      "en": "More → Focus. A running session stays visible as a small floating timer.",
+      "nl": "Meer → Focus. Een lopende sessie blijft zichtbaar als kleine zwevende timer.",
+      "ar": "المزيد ← التركيز. تبقى الجلسة الجارية ظاهرة كمؤقت عائم صغير.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.pomodoro.tip1": {
+      "en": "Start, pause and resume the timer whenever you like; you decide when to take a break.",
+      "nl": "Start, pauzeer en hervat de timer wanneer je wilt; je bepaalt zelf wanneer je pauze neemt.",
+      "ar": "ابدأ المؤقت وأوقفه واستأنفه متى شئت، وأنت تقرر وقت الاستراحة.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.pomodoro.tip2": {
+      "en": "Your focus time is saved and included in the Excel export of your statistics (Focus time).",
+      "nl": "Je focustijd wordt bewaard en staat in de Excel-export van je statistieken (Focustijd).",
+      "ar": "يُحفظ وقت تركيزك ويظهر في تصدير الإحصاءات إلى Excel (وقت التركيز).",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.groups.where": {
+      "en": "Groups in the navigation bar, or Settings → Open groups. Sign in via Account first.",
+      "nl": "Groepen in de navigatiebalk, of Instellingen → Groepen openen. Log eerst in via Account.",
+      "ar": "المجموعات في شريط التنقل، أو الإعدادات ← فتح المجموعات. سجّل الدخول أولًا من الحساب.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.groups.tip1": {
+      "en": "Create your own group or join with a group code or invite link.",
+      "nl": "Maak een eigen groep of sluit je aan met een groepscode of uitnodigingslink.",
+      "ar": "أنشئ مجموعتك أو انضم برمز المجموعة أو رابط الدعوة.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.groups.tip2": {
+      "en": "A group has a feed with posts and reactions, chat, the leaderboard, members’ progress, tasks, events and the group goal.",
+      "nl": "In een groep vind je de feed met berichten en reacties, de chat, de ranglijst, de voortgang van leden, taken, evenementen en het groepsdoel.",
+      "ar": "في المجموعة تجد الموجز بالمنشورات والتفاعلات، والمحادثة، ولوحة الترتيب، وتقدم الأعضاء، والمهام، والفعاليات، وهدف المجموعة.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.groups.tip3": {
+      "en": "What you read counts towards your points in the group; your rank and share also appear in Statistics → Groups.",
+      "nl": "Wat je leest telt mee voor je punten in de groep; je plek en aandeel zie je ook bij Statistieken → Groepen.",
+      "ar": "ما تقرؤه يُحتسب في نقاطك داخل المجموعة، ويظهر ترتيبك وحصتك أيضًا في الإحصاءات ← المجموعات.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.personalize.title": {
+      "en": "Make the app yours",
+      "nl": "Maak de app van jou",
+      "ar": "اجعل التطبيق لك",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.personalize.description": {
+      "en": "Tune the app to the way you read and keep what you use often within reach.",
+      "nl": "Stel de app af op hoe jij leest en zet wat je vaak gebruikt binnen handbereik.",
+      "ar": "اضبط التطبيق على طريقة قراءتك واجعل ما تستخدمه كثيرًا في متناول يدك.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.personalize.where": {
+      "en": "Settings via the sliders icon at the top of Home, or via More → Settings.",
+      "nl": "Instellingen via het schuifjes-icoon rechtsboven op Home, of via Meer → Instellingen.",
+      "ar": "الإعدادات عبر أيقونة المنزلقات أعلى الرئيسية، أو عبر المزيد ← الإعدادات.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.personalize.tip1": {
+      "en": "Customise the navigation bar: tap More → Select and pick up to three pages next to Surah, Hizb and Juz. Restore defaults takes you back.",
+      "nl": "Navigatiebalk aanpassen: tik op Meer → Selecteren en kies tot drie pagina’s naast Soera, Hizb en Juz. Met Standaard herstellen ga je terug.",
+      "ar": "تخصيص شريط التنقل: اضغط المزيد ← تحديد واختر حتى ثلاث صفحات بجانب السور والأحزاب والأجزاء. ويعيدك زر الاستعادة إلى الافتراضي.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.personalize.tip2": {
+      "en": "Settings let you choose the app language (Nederlands, English, العربية), a translation, the Arabic text size, the mushaf edition (Text, Hafs, Warsh, Muhammadi), audio, theme, card patterns and hifz colours.",
+      "nl": "In Instellingen kies je de app-taal (Nederlands, English, العربية), een vertaling, de grootte van de Arabische tekst, de mushaf-editie (Tekst, Hafs, Warsh, Muhammadi), audio, thema, kaartpatronen en hifz-kleuren.",
+      "ar": "في الإعدادات تختار لغة التطبيق (Nederlands، English، العربية)، والترجمة، وحجم النص العربي، ونسخة المصحف (نص، حفص، ورش، المحمدي)، والصوت، والمظهر، وزخارف البطاقات، وألوان الحفظ.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.personalize.tip3": {
+      "en": "Notifications and quiet hours decide when you get reminders and when it stays quiet.",
+      "nl": "Bij Meldingen en stille uren bepaal je wanneer je herinneringen krijgt en wanneer het stil blijft.",
+      "ar": "في الإشعارات وساعات الهدوء تحدد متى تصلك التذكيرات ومتى يسود الهدوء.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.personalize.tip4": {
+      "en": "Study further: Lexicon (words and roots), Study sources (tafsir, iʿrāb, asbāb an-nuzūl), Books and Mutashābihāt (similar verses) are under More.",
+      "nl": "Verder studeren: Lexicon (woorden en wortels), Studiebronnen (tafsir, iʿrāb, asbāb an-nuzūl), Boeken en Mutashābihāt (gelijkende verzen) vind je via Meer.",
+      "ar": "للتعمق: المعجم (الكلمات والجذور)، ومصادر الدراسة (التفسير والإعراب وأسباب النزول)، والكتب، والمتشابهات تجدها في المزيد.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
+    },
+    "ui.guide.personalize.tip5": {
+      "en": "Want to see this guide again? Tap the question mark on Home, More → How the app works, or Settings → Replay welcome guide.",
+      "nl": "Deze uitleg opnieuw bekijken? Tik op het vraagteken op Home, Meer → Uitleg van de app, of Instellingen → Introductie opnieuw afspelen.",
+      "ar": "تريد رؤية هذا الشرح مجددًا؟ اضغط علامة الاستفهام في الرئيسية، أو المزيد ← شرح التطبيق، أو الإعدادات ← إعادة دليل الترحيب.",
+      "reason": "Detailed onboarding guide: explains where a feature lives and how it works."
     }
   }
 }

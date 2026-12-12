@@ -343,6 +343,14 @@ export function NavigationDock({ state, navigation }: BottomTabBarProps) {
                 }}
               />
               <Row
+                title={t('ui.guide.open')}
+                icon="help-circle"
+                onPress={() => {
+                  setMore(false);
+                  stack.navigate('Guide');
+                }}
+              />
+              <Row
                 title={t('Your account')}
                 icon="user"
                 onPress={() => {

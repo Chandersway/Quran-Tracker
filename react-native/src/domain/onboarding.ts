@@ -1,18 +1,67 @@
+/**
+ * The introduction walks through every main feature. Steps keep stable IDs so a
+ * stored checkpoint resumes; older IDs that no longer exist restart at the top.
+ */
 export const onboardingSteps = [
+  'overview',
+  'reading',
+  'hifz',
+  'mushaf',
+  'audio',
+  'notes',
+  'statistics',
+  'planning',
+  'pomodoro',
+  'groups',
+  'personalize',
+] as const;
+export type OnboardingStep = (typeof onboardingSteps)[number];
+export const firstOnboardingStep: OnboardingStep = onboardingSteps[0];
+export function resolveOnboardingStep(value: unknown): OnboardingStep | 'language' {
+  if (value === 'language') return value;
+  return onboardingSteps.find((step) => step === value) ?? firstOnboardingStep;
+}
+export function adjacentStep(step: OnboardingStep, direction: -1 | 1): OnboardingStep | null {
+  return onboardingSteps[onboardingSteps.indexOf(step) + direction] ?? null;
+}
+
+/** Steps that existed in the Kotlin app keep their curated title and description. */
+const sourceCopySteps: readonly OnboardingStep[] = [
   'reading',
   'hifz',
   'pomodoro',
   'planning',
   'statistics',
   'groups',
-] as const;
-export type OnboardingStep = (typeof onboardingSteps)[number];
-export function resolveOnboardingStep(value: unknown): OnboardingStep | 'language' {
-  if (value === 'language') return value;
-  return onboardingSteps.find((step) => step === value) ?? 'reading';
-}
-export function adjacentStep(step: OnboardingStep, direction: -1 | 1): OnboardingStep | null {
-  return onboardingSteps[onboardingSteps.indexOf(step) + direction] ?? null;
+];
+const guideTipCount: Record<OnboardingStep, number> = {
+  overview: 3,
+  reading: 5,
+  hifz: 6,
+  mushaf: 5,
+  audio: 3,
+  notes: 5,
+  statistics: 6,
+  planning: 4,
+  pomodoro: 2,
+  groups: 3,
+  personalize: 5,
+};
+export type OnboardingGuide = {
+  title: string;
+  description: string;
+  where: string;
+  tips: string[];
+};
+/** Copy keys for one step: its heading, where the feature lives and how it works. */
+export function onboardingGuide(step: OnboardingStep): OnboardingGuide {
+  const heading = sourceCopySteps.includes(step) ? `onboarding.${step}` : `ui.guide.${step}`;
+  return {
+    title: `${heading}.title`,
+    description: `${heading}.description`,
+    where: `ui.guide.${step}.where`,
+    tips: Array.from({ length: guideTipCount[step] }, (_, i) => `ui.guide.${step}.tip${i + 1}`),
+  };
 }
 
 export const DEMO_DURATION = 25 * 60 * 1000;

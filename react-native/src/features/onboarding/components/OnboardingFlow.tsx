@@ -7,10 +7,12 @@ import { localDate } from '../../../domain/localDate';
 import { layoutDirection } from '../../../domain/layoutDirection';
 
 import { addDays } from '../../../domain/journey';
+import { hifzCardColors, hifzScoreColors } from '../../../domain/hifzPresentation';
 import {
   Button,
   Card,
   Field,
+  Icon,
   Notice,
   ProgressBar,
   Screen,
@@ -23,7 +25,9 @@ import { usePalette } from '../../../shared/theme';
 import {
   adjacentStep,
   DEMO_DURATION,
+  firstOnboardingStep,
   freshDemoTimer,
+  onboardingGuide,
   onboardingSteps,
   resolveOnboardingStep,
   sampleDemoTimer,
@@ -76,7 +80,7 @@ function ReadingDemo() {
   );
 }
 
-function HifzDemo() {
+export function HifzDemo() {
   const { t, format } = useI18n();
   const p = usePalette();
   const [score, setScore] = useState(75);
@@ -101,6 +105,7 @@ function HifzDemo() {
         }
         onPress={open}
         onLongPress={open}
+        testID="hifz_demo_card"
         style={{
           backgroundColor: p.subtle,
           borderColor: p.line,
@@ -108,6 +113,7 @@ function HifzDemo() {
           borderRadius: 16,
           padding: 20,
           gap: 8,
+          ...hifzCardColors({ hasHifzScore: score > 0, progress: score }, true),
         }}
       >
         <T translate={false} bold>
@@ -123,6 +129,7 @@ function HifzDemo() {
       <T translate={false} muted>
         {t('onboarding.hifz.zero')}
       </T>
+      <HifzColorLegend />
       <Sheet
         visible={editing}
         title={format('common.hizbNumber', 1)}
@@ -165,6 +172,36 @@ function HifzDemo() {
         />
         <Button title={t('common.cancel')} variant="quiet" onPress={() => setEditing(false)} />
       </Sheet>
+    </View>
+  );
+}
+
+/** The ten score shades used by every Hizb, Juz and Surah list, weakest first. */
+export function HifzColorLegend() {
+  const { t } = useI18n();
+  return (
+    <View style={{ gap: 6 }} testID="hifz_color_legend">
+      <T translate={false} bold size={13}>
+        {t('ui.guide.hifz.legend')}
+      </T>
+      <View style={{ flexDirection: 'row', gap: 3, direction: 'ltr' }}>
+        {hifzScoreColors.map((color, index) => (
+          <View
+            key={color}
+            accessible={false}
+            style={{ flex: 1, height: 14, borderRadius: 4, backgroundColor: color }}
+            testID={`hifz_legend_${index * 10 + 1}`}
+          />
+        ))}
+      </View>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', direction: 'ltr' }}>
+        <T translate={false} muted size={12}>
+          {`1–10 · ${t('ui.guide.hifz.low')}`}
+        </T>
+        <T translate={false} muted size={12}>
+          {`91–100 · ${t('ui.guide.hifz.high')}`}
+        </T>
+      </View>
     </View>
   );
 }
@@ -549,9 +586,127 @@ function GroupsDemo() {
   );
 }
 
-const previews: Record<OnboardingStep, React.ComponentType> = {
+function OverviewDemo() {
+  const { t } = useI18n();
+  const p = usePalette();
+  const items: { icon: React.ComponentProps<typeof Icon>['name']; label: string }[] = [
+    { icon: 'home', label: t('app.home') },
+    { icon: 'users', label: t('app.groups') },
+    { icon: 'book', label: t('app.surah') },
+    { icon: 'layers', label: t('app.hizb') },
+    { icon: 'grid', label: t('app.juz') },
+    { icon: 'more-horizontal', label: t('ui.more') },
+  ];
+  return (
+    <View style={{ gap: 12 }}>
+      <T translate={false} muted size={13}>
+        {t('onboarding.reading.demo')}
+      </T>
+      <View
+        testID="overview_demo_dock"
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          borderWidth: 1,
+          borderColor: p.line,
+          borderRadius: 16,
+          paddingVertical: 10,
+          paddingHorizontal: 6,
+          backgroundColor: p.surface,
+        }}
+      >
+        {items.map((item) => (
+          <View key={item.icon} style={{ flex: 1, alignItems: 'center', gap: 4 }}>
+            <Icon name={item.icon} size={20} color={p.muted} />
+            <T translate={false} size={10} muted numberOfLines={1}>
+              {item.label}
+            </T>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+function NotesDemo() {
+  const { t } = useI18n();
+  const p = usePalette();
+  return (
+    <View style={{ gap: 12 }}>
+      <T translate={false} muted size={13}>
+        {t('onboarding.reading.demo')}
+      </T>
+      <Card style={{ borderColor: p.line, borderWidth: 1, gap: 12 }}>
+        <T translate={false} bold size={20}>
+          {t('navigation.notes')}
+        </T>
+        <View
+          testID="notes_demo_toolbar"
+          style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: 16, flexWrap: 'wrap' }}
+        >
+          {(
+            [
+              ['upload', 'ui.guide.notes.import'],
+              ['download', 'ui.guide.notes.export'],
+            ] as const
+          ).map(([icon, label]) => (
+            <View key={icon} style={{ alignItems: 'center', gap: 4 }}>
+              <View style={{ padding: 10, borderRadius: 24, backgroundColor: p.subtle }}>
+                <Icon name={icon} size={20} color={p.primary} />
+              </View>
+              <T translate={false} size={12} muted>
+                {t(label)}
+              </T>
+            </View>
+          ))}
+        </View>
+        <T translate={false} muted size={12}>
+          quran_tracker_notes_export_2026-12-12.json
+        </T>
+      </Card>
+    </View>
+  );
+}
+
+/** Where a feature lives and how it works, so nothing stays hidden after the introduction. */
+export function OnboardingGuideCard({ step }: { step: OnboardingStep }) {
+  const { t } = useI18n();
+  const p = usePalette();
+  const guide = onboardingGuide(step);
+  return (
+    <Card ornament={false} style={{ borderColor: p.line, borderWidth: 1, gap: 10 }}>
+      <View style={[s.row, { gap: 8 }]}>
+        <Icon name="map-pin" size={18} color={p.primary} />
+        <T translate={false} bold>
+          {t('ui.guide.whereTitle')}
+        </T>
+      </View>
+      <T translate={false}>{t(guide.where)}</T>
+      <View style={[s.row, { gap: 8, marginTop: 6 }]}>
+        <Icon name="check-circle" size={18} color={p.primary} />
+        <T translate={false} bold>
+          {t('ui.guide.howTitle')}
+        </T>
+      </View>
+      {guide.tips.map((tip) => (
+        <View key={tip} style={{ flexDirection: 'row', gap: 8 }}>
+          <T translate={false} color={p.primary} bold>
+            •
+          </T>
+          <T translate={false} style={{ flex: 1 }}>
+            {t(tip)}
+          </T>
+        </View>
+      ))}
+    </Card>
+  );
+}
+
+const previews: Partial<Record<OnboardingStep, React.ComponentType>> = {
+  overview: OverviewDemo,
   reading: ReadingDemo,
   hifz: HifzDemo,
+  notes: NotesDemo,
   pomodoro: FocusDemo,
   planning: PlanningDemo,
   statistics: StatisticsDemo,
@@ -560,12 +715,13 @@ const previews: Record<OnboardingStep, React.ComponentType> = {
 
 export function OnboardingFlow({
   replay = false,
+  initialStep = firstOnboardingStep,
   onClose,
-}: { replay?: boolean; onClose?: () => void } = {}) {
+}: { replay?: boolean; initialStep?: OnboardingStep; onClose?: () => void } = {}) {
   const p = usePalette();
   const { state, dispatch } = useAppStore();
   const { t, format } = useI18n();
-  const [replayStep, setReplayStep] = useState<OnboardingStep>('reading');
+  const [replayStep, setReplayStep] = useState<OnboardingStep>(initialStep);
   const step = replay ? replayStep : resolveOnboardingStep(state.preferences.onboardingStep);
   const move = (next: OnboardingStep | 'language') => {
     if (replay) {
@@ -578,7 +734,7 @@ export function OnboardingFlow({
     else
       dispatch({
         type: 'preferences',
-        patch: { onboardingComplete: true, onboardingStep: 'reading' },
+        patch: { onboardingComplete: true, onboardingStep: firstOnboardingStep },
       });
   };
   const back = () => {
@@ -591,6 +747,7 @@ export function OnboardingFlow({
     return () => sub.remove();
   }, [step]);
   const Preview = step === 'language' ? null : previews[step];
+  const guide = step === 'language' ? null : onboardingGuide(step);
   const index = step === 'language' ? -1 : onboardingSteps.indexOf(step);
   return (
     <SafeAreaView
@@ -600,7 +757,7 @@ export function OnboardingFlow({
         direction: layoutDirection(state.preferences.language),
       }}
     >
-      <Screen style={{ flexGrow: 1, paddingBottom: 32, gap: 20 }}>
+      <Screen key={step} style={{ flexGrow: 1, paddingBottom: 32, gap: 20 }}>
         <View style={[s.row, { justifyContent: 'space-between' }]}>
           <T translate={false} bold size={25}>
             wirdna
@@ -648,17 +805,24 @@ export function OnboardingFlow({
                 </Pressable>
               ))}
             </View>
-            <Button title={t('onboarding.language.continue')} onPress={() => move('reading')} />
+            <Button
+              title={t('onboarding.language.continue')}
+              onPress={() => move(firstOnboardingStep)}
+            />
           </>
         ) : (
           <>
+            <T translate={false} muted size={13}>
+              {format('onboarding.progress', index + 1, onboardingSteps.length)}
+            </T>
             <T translate={false} bold size={30} accessibilityRole="header">
-              {t(`onboarding.${step}.title`)}
+              {t(guide!.title)}
             </T>
             <T translate={false} muted>
-              {t(`onboarding.${step}.description`)}
+              {t(guide!.description)}
             </T>
             {Preview && <Preview key={step} />}
+            <OnboardingGuideCard step={step} />
             <View
               accessibilityLabel={format('onboarding.progress', index + 1, onboardingSteps.length)}
               style={{ flexDirection: 'row', justifyContent: 'center', gap: 8, marginTop: 8 }}

@@ -144,6 +144,11 @@ export function ProgressScreen({
           )}
         </T>
         <IconButton
+          name="help-circle"
+          label={t('ui.guide.help')}
+          onPress={() => nav.navigate('Guide', { step: mode === 'surah' ? 'reading' : 'hifz' })}
+        />
+        <IconButton
           name="bar-chart-2"
           label={t('app.stats')}
           onPress={() => nav.navigate('Stats')}

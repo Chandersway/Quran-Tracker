@@ -1,7 +1,7 @@
 import type { Progress } from '../state/models';
 
 // AppStyle.kt: ten independent assessment buckets from low recall to mastery.
-const scoreColors = [
+export const hifzScoreColors = [
   '#B3261E',
   '#D94A1E',
   '#F06A1C',
@@ -26,6 +26,6 @@ export function hifzCardColors(
   )
     return undefined;
   const bucket = Math.max(0, Math.min(9, Math.ceil(progress.progress / 10) - 1));
-  const color = scoreColors[bucket]!;
+  const color = hifzScoreColors[bucket]!;
   return { backgroundColor: `${color}55`, borderColor: color };
 }
