@@ -170,6 +170,8 @@ export type AppState = {
   readingJourney: ReadingJourneyConfiguration;
   /** Manually entered khatma completion (which ayahs were read). */
   khatmaProgress: KhatmaProgress;
+  /** Tahajjud recitation, tracked like the khatma but kept fully separate. */
+  tahajjudProgress: KhatmaProgress;
   bookmarks: Bookmark[];
   mushafBookmarks: MushafBookmark[];
   mushafPositions: Partial<Record<MushafEdition, number>>;
@@ -224,6 +226,7 @@ export const initialState: AppState = {
   journeys: [],
   readingJourney: defaultReadingJourney,
   khatmaProgress: defaultKhatmaProgress,
+  tahajjudProgress: defaultKhatmaProgress,
   bookmarks: [],
   mushafBookmarks: [],
   mushafPositions: {},

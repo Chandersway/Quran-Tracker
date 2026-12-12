@@ -252,6 +252,7 @@ export function decodeState(raw: string): AppState {
     surahPositions: optional(record(number)),
     readingJourney: optional(nullable(readingJourney)),
     khatmaProgress: optional(isKhatmaProgress),
+    tahajjudProgress: optional(isKhatmaProgress),
     legacyAndroid: optional(nullable(legacyAndroid)),
   };
   for (const [key, check] of Object.entries(checks)) {
@@ -267,6 +268,7 @@ export function decodeState(raw: string): AppState {
       s.mushafBookmarks ?? legacyWarshBookmarks(s.legacyAndroid?.readerBookmarks ?? {}),
     readingJourney: s.readingJourney ?? s.legacyAndroid?.journey ?? defaultReadingJourney,
     khatmaProgress: s.khatmaProgress ?? defaultKhatmaProgress,
+    tahajjudProgress: s.tahajjudProgress ?? defaultKhatmaProgress,
     preferences: {
       ...initialState.preferences,
       ...s.preferences,

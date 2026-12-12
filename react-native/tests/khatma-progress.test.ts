@@ -91,6 +91,7 @@ test('overview counts pages, reaches 100% only when every ayah is read, and coun
 test('reducer stores manual khatma progress and saved data without it still loads', () => {
   const state = appReducer(initialState, {
     type: 'khatma/read',
+    track: 'khatma',
     surah: 1,
     ranges: [[1, 7]],
     now: 5,

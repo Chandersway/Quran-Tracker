@@ -5,15 +5,11 @@ import * as quran from '../src/domain/quran';
 import * as content from '../src/content/quran';
 import * as noteEditor from '../src/features/notes/editor/noteEditor';
 import type { NoteLabels } from '../src/i18n/notes';
-import type { usePracticeListAnchor } from '../src/features/practice/hooks/usePracticeListAnchor';
-import { light } from '../src/shared/theme/colors';
 import {
-  change,
   componentHarness,
   elements,
   findElement,
   loadComponentModule,
-  press,
   sharedComponents,
   type TestElement,
 } from './helpers/componentHarness';
@@ -29,80 +25,6 @@ const i18n = {
     format: (key: string, ...values: unknown[]) => `${key}:${values.join(',')}`,
   }),
 };
-
-test('checklist restores its saved stop, exposes quarter controls, and does not jump after a checkbox or stop change', async () => {
-  const hooks = componentHarness();
-  let saved: checklist.ChecklistState = { coverage: [], position: { scope: 'rub', number: 157 } };
-  const scrolls: number[] = [];
-  const anchorHook = loadComponentModule<{ usePracticeListAnchor: typeof usePracticeListAnchor }>(
-    new URL('../src/features/practice/hooks/usePracticeListAnchor.ts', import.meta.url),
-    { react: hooks.react },
-    { setTimeout, clearTimeout },
-  );
-  const { ChecklistScreen } = loadComponentModule<{ ChecklistScreen: () => TestElement }>(
-    new URL('../src/features/practice/screens/ChecklistScreen.tsx', import.meta.url),
-    {
-      react: hooks.react,
-      'react-native': { View: 'View', Pressable: 'Pressable', FlatList: 'FlatList' },
-      '@react-native-async-storage/async-storage': {
-        getItem: async () => JSON.stringify(saved),
-        setItem: async (_key: string, raw: string) => {
-          saved = JSON.parse(raw);
-        },
-      },
-      '../../../content/quran': content,
-      '../../../domain/checklist': checklist,
-      '../../../shared/components': { ...sharedComponents, s: {} },
-      '../../../shared/theme': { usePalette: () => light },
-      '../../../app/navigation/types': { useAppNavigation: () => ({ navigate() {} }) },
-      '../../../i18n': i18n,
-      '../hooks/usePracticeListAnchor': anchorHook,
-    },
-    { setTimeout, clearTimeout },
-  );
-  function renderChecklist() {
-    const tree = hooks.render(ChecklistScreen);
-    const list = elements(tree, 'FlatList')[0]!;
-    // Native FlatList renders its header separately from renderItem. The generic
-    // callback harness only expands rows, so expand the real header here too.
-    const header = list.props.ListHeaderComponent;
-    assert.ok(header, 'The introduction and mode controls scroll with the checklist');
-    list.props.children = [list.props.children, typeof header === 'function' ? header() : header];
-    return tree;
-  }
-  let tree = renderChecklist();
-  const ref = elements(tree, 'FlatList')[0]!.props.ref as { current: unknown };
-  ref.current = { scrollToIndex: ({ index }: { index: number }) => scrolls.push(index) };
-  await new Promise(setImmediate);
-  tree = renderChecklist();
-  assert.equal(elements(tree, 'Segments')[0]!.props.value, 'hizb');
-  assert.deepEqual(scrolls, [39]);
-  const child = findElement(tree, 'View', 'testID', 'part-rub-157');
-  press(elements(child, 'Pressable').find((node) => node.props.accessibilityRole === 'checkbox')!);
-  await new Promise(setImmediate);
-  tree = renderChecklist();
-  assert.deepEqual(
-    saved.coverage,
-    checklist.toggleCoverage([], { scope: 'rub', number: 157 }, true),
-  );
-  const parent = findElement(tree, 'View', 'testID', 'part-hizb-40');
-  const check = elements(parent, 'Pressable').find(
-    (node) => node.props.accessibilityRole === 'checkbox',
-  )!;
-  assert.equal((check.props.accessibilityState as { checked: string }).checked, 'mixed');
-  const nextChild = findElement(tree, 'View', 'testID', 'part-rub-158');
-  press(findElement(nextChild, 'Button', 'title', 'checklist.stop'));
-  await new Promise(setImmediate);
-  tree = renderChecklist();
-  (elements(tree, 'FlatList')[0]!.props.onContentSizeChange as () => void)();
-  assert.deepEqual(scrolls, [39]);
-  assert.deepEqual(saved.position, { scope: 'rub', number: 158 });
-  change(elements(tree, 'Segments')[0]!, 'juz');
-  tree = renderChecklist();
-  assert.deepEqual(scrolls, [39, 19]);
-  for (const number of [153, 154, 155, 156, 157, 158, 159, 160])
-    assert.ok(findElement(tree, 'View', 'testID', `part-rub-${number}`));
-});
 
 test('note reference summaries use the same canonical opening text in every supported scope', () => {
   const hooks = componentHarness();

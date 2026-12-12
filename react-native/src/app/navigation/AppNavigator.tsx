@@ -35,7 +35,7 @@ import {
 import { HomeWidgetSync } from '../../features/homeWidget/components/HomeWidgetSync';
 import { ReadingPlanScreen } from '../../features/planning/screens/ReadingPlanScreen';
 import { FocusFloatingTimer } from '../../features/practice/providers/FocusProvider';
-import { ChecklistScreen } from '../../features/practice/screens/ChecklistScreen';
+import { TahajjudScreen } from '../../features/planning/screens/KhatmaScreen';
 import { FocusScreen } from '../../features/practice/screens/FocusScreen';
 import { GoalsScreen } from '../../features/practice/screens/GoalsScreen';
 import { StatsScreen } from '../../features/practice/screens/StatsScreen';
@@ -241,8 +241,8 @@ export function AppNavigator() {
                   />
                   <Stack.Screen
                     name="Checklist"
-                    component={ChecklistScreen}
-                    options={{ title: t('Reading checklist') }}
+                    component={TahajjudScreen}
+                    options={{ title: t('checklist.title') }}
                   />
                   <Stack.Screen
                     name="Settings"
